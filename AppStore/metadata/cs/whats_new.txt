@@ -1,8 +1,8 @@
-Verze 1.3.0 přidává volitelné nahrávání hotových videí na vlastní účet Bunny Storage.
+LocalioBC 1.4.0 přidává do editoru klipů hudbu.
 
-• V nastavení vyplníte Storage Zone, oblast, cílovou složku a CDN adresu. Heslo se ukládá do Klíčenky macOS.
-• Před ručním spuštěním HTTPS přenosu zkontrolujete spojené video nebo jednotlivé exporty klipů.
-• Sledujte trvalou frontu přenosů, nahrávání zrušte či zopakujte a u dokončených souborů zkopírujte nebo otevřete CDN odkazy.
-• Import, ořez, střih, změna rychlosti, odebrání zvuku i lokální export nadále fungují offline bez účtu Bunny.
+• Ztlumte jednotlivý klip nebo odeberte původní zvuk ze všech klipů. Přidaná hudba zůstane.
+• Tlačítkem Hudba otevřete knihovnu LocalioSound. Hledejte podle žánru, tempa nebo zpěvu, ukládejte oblíbené skladby nebo vytvořte krátkou skladbu pomocí AI.
+• Nastavte začátek hudby, náběh a doznění. Hlasitost hudby i původního zvuku upravíte samostatně.
+• Volba Hudba podle videa zkrátí nebo opakuje skladbu. Video podle hudby upraví rychlost klipu a zachová tempo skladby.
 
-Bunny Storage je samostatná placená služba hrazená z vašeho účtu. Volitelný affiliate odkaz pro registraci je v aplikaci zřetelně označený.
+Katalog můžete procházet zdarma. Poslech, přidání hudby, tvorba skladeb a online export MP4 vyžadují API klíč účtu LocalioSound s aktivním placeným tarifem. Při běžném exportu video zůstává na Macu. Volitelný online export odesílá klip do LocalioSound a může zpřístupnit novou skladbu v knihovně.

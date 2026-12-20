@@ -18,7 +18,7 @@ xcodebuild -project "$project_dir/LocalioBC.xcodeproj" -scheme LocalioBC-AppStor
     ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO -allowProvisioningUpdates archive \
     > "$output_dir/archive.log" 2>&1
 app="$archive/Products/Applications/LocalioBC.app"
-lipo "$app/Contents/MacOS/LocalioBC" -verify_arch arm64 x86_64
+# validate-release-app checks both CPU slices in the archive and exported package.
 plutil -lint "$app/Contents/Resources/PrivacyInfo.xcprivacy"
 test -s "$app/Contents/Resources/LICENSE"
 python3 "$project_dir/Scripts/validate-release-app.py" store "$app" --version "$version" --build "$build_number" --store-archive

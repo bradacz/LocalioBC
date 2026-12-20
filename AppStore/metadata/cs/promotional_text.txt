@@ -1,1 +1,1 @@
-Jednoduchý a rychlý ořez videa v macOS. Spojte klipy nebo exportujte každý zvlášť. Volitelně nahrajte hotová videa na vlastní účet Bunny Storage.
+Rychlý ořez videa v macOS. Ztlumte jednotlivé klipy nebo přizpůsobte délku videa hudbě z LocalioSound. Hudba vyžaduje samostatný placený tarif.

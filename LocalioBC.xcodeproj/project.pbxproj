@@ -8,9 +8,12 @@
 /* Begin PBXBuildFile section */
 		39D5D11C521AFB3EA90870FB /* LocalioBCApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F783A8804752F0C2ADEDFF3 /* LocalioBCApp.swift */; };
 		CEDC9B47575FBAB6D13BF60D /* AspectRatioPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690B8E4FEDECE4004538ECE9 /* AspectRatioPreset.swift */; };
+		B8605CFDE31F4DA4BC6BCF08 /* LocalioSoundModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A18FDC98204BBC88458379 /* LocalioSoundModels.swift */; };
 		80C5957F0A2ECCA0655672AF /* VideoClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECE33A8F3AF5B6982F7F92BA /* VideoClip.swift */; };
 		0B1907E8CFC71E41658B36C5 /* ExportSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A027EF4D6FFD3D0EB87E4D6 /* ExportSettings.swift */; };
 		409612F9E183DE236E5D70CD /* VideoInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3115E048F2B3F7B3619FF68A /* VideoInspector.swift */; };
+		CAA5CBA8C50441F5B6C9BDDB /* LocalioSoundAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D0F3202C324E859E9B7EB2 /* LocalioSoundAPI.swift */; };
+		AB71EF1502DB49FAA0EC6510 /* ClipMusicPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205358E34742439C8A5D828D /* ClipMusicPlayback.swift */; };
 		0773296AE927888450EE88E8 /* CompositionBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5E655B406BC3E652B49BC2 /* CompositionBuilder.swift */; };
 		D52A7A2F44B1CF55A3BF3243 /* VideoExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FBC69561FD761E54C92FBFE /* VideoExporter.swift */; };
 		02A16E1C61D4667B7A74B8C5 /* EditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B632166D0A079A5A85FED42B /* EditorViewModel.swift */; };
@@ -18,7 +21,15 @@
 		072913ED7CC3276C709E6B33 /* CropOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEAE493B90C958129E124B0 /* CropOverlayView.swift */; };
 		B7E9B1C95F01DED0C8CB5C9B /* TimelineTrimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43A5D968A674507285124E3 /* TimelineTrimView.swift */; };
 		6E9725FE8B1BA68D0F317971 /* ExportSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6CC9309BDD5B15A1E55607 /* ExportSidebarView.swift */; };
+		B3016184DF6B493195790F93 /* LocalioSoundGenerationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C30C7439FAE47748463CBDF /* LocalioSoundGenerationView.swift */; };
+		0B2712F120954448837486B9 /* LocalioSoundSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63922C575ADC4E478AB0E228 /* LocalioSoundSettings.swift */; };
+		BD611C11210A459ABE78B5FA /* ClipMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CBED41659E47F4B98799F3 /* ClipMusicView.swift */; };
+		E8DC49954D844E058968FDFE /* SoundCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5796CFEE2F31464887CB7BC7 /* SoundCatalogView.swift */; };
+		BE13B7F1B63E409E995FD054 /* SoundMixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9963FC7523EE423C869D346B /* SoundMixView.swift */; };
+		332704371FDB4875875D2F7B /* SoundCloudExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4040C08129D46DCA21A9A2B /* SoundCloudExportView.swift */; };
 		F7D62745C80E00A1CEF8A549 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0382DB39033D3421A4467D1D /* ContentView.swift */; };
+		7B48DA7A27FA445491330639 /* LocalioSoundAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2BCCA77F35A4763B5B47B74 /* LocalioSoundAPITests.swift */; };
+		35EF6BA6A69946E98F16B361 /* ClipMusicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 951F657483864D14AFFBAC7F /* ClipMusicTests.swift */; };
 		A0687C7E9F67123FD97CA6F9 /* VideoPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C812B2DEF452B29CF56DD12A /* VideoPipelineTests.swift */; };
 		222F0DBFFE5EB23DCD3FD16F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
 		A10000000000000000000001 = {isa = PBXBuildFile; fileRef = A10000000000000000000002; };
@@ -32,9 +43,12 @@ A30000000000000000000006 = {isa = PBXBuildFile; fileRef = A300000000000000000000
 		A40000000000000000000066 = {isa = PBXBuildFile; fileRef = A10000000000000000000004; };
         A40000000000000000000067 = {isa = PBXBuildFile; fileRef = A20000000000000000000002; };
 		A40000000000000000000068 /* AspectRatioPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690B8E4FEDECE4004538ECE9 /* AspectRatioPreset.swift */; };
+		8D1478FB423046E5B866DB34 /* LocalioSoundModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A18FDC98204BBC88458379 /* LocalioSoundModels.swift */; };
 		A40000000000000000000069 /* VideoClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECE33A8F3AF5B6982F7F92BA /* VideoClip.swift */; };
 		A4000000000000000000006A /* ExportSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A027EF4D6FFD3D0EB87E4D6 /* ExportSettings.swift */; };
 		A4000000000000000000006B /* VideoInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3115E048F2B3F7B3619FF68A /* VideoInspector.swift */; };
+		72C60FCA8F534AA39690E36B /* LocalioSoundAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D0F3202C324E859E9B7EB2 /* LocalioSoundAPI.swift */; };
+		0A7D69B31F7A491EBB5EB519 /* ClipMusicPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205358E34742439C8A5D828D /* ClipMusicPlayback.swift */; };
 		A4000000000000000000006C /* CompositionBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5E655B406BC3E652B49BC2 /* CompositionBuilder.swift */; };
 		A4000000000000000000006D /* VideoExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FBC69561FD761E54C92FBFE /* VideoExporter.swift */; };
 		A4000000000000000000006E /* EditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B632166D0A079A5A85FED42B /* EditorViewModel.swift */; };
@@ -42,6 +56,12 @@ A30000000000000000000006 = {isa = PBXBuildFile; fileRef = A300000000000000000000
 		A40000000000000000000070 /* CropOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FEAE493B90C958129E124B0 /* CropOverlayView.swift */; };
 		A40000000000000000000071 /* TimelineTrimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43A5D968A674507285124E3 /* TimelineTrimView.swift */; };
 		A40000000000000000000072 /* ExportSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6CC9309BDD5B15A1E55607 /* ExportSidebarView.swift */; };
+		1A734D284CBC435D96E6D445 /* LocalioSoundGenerationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C30C7439FAE47748463CBDF /* LocalioSoundGenerationView.swift */; };
+		5CC76D4B3B9646D9AD4E4FB7 /* LocalioSoundSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63922C575ADC4E478AB0E228 /* LocalioSoundSettings.swift */; };
+		836C5DCF5B334B0F8E2714AB /* ClipMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CBED41659E47F4B98799F3 /* ClipMusicView.swift */; };
+		F531447905D84A1EAEF7873C /* SoundCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5796CFEE2F31464887CB7BC7 /* SoundCatalogView.swift */; };
+		65D68E75B6B042FDBE8D4B34 /* SoundMixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9963FC7523EE423C869D346B /* SoundMixView.swift */; };
+		DA767BDA6C6F4EBCB1D81C8E /* SoundCloudExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4040C08129D46DCA21A9A2B /* SoundCloudExportView.swift */; };
 		A40000000000000000000073 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0382DB39033D3421A4467D1D /* ContentView.swift */; };
 		A40000000000000000000074 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
 		A40000000000000000000075 = {isa = PBXBuildFile; fileRef = A10000000000000000000006; };
@@ -50,6 +70,7 @@ A40000000000000000000077 = {isa = PBXBuildFile; fileRef = A300000000000000000000
 		A40000000000000000000001 /* AppUpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000002 /* AppUpdateController.swift */; };
 		A40000000000000000000003 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A40000000000000000000004 /* Sparkle */; };
 		A50000000000000000000001 /* AppUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000002 /* AppUpdateTests.swift */; };
+		AC79C8EEBBE541A48554A101 /* EditorWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC79C8EEBBE541A48554A102 /* EditorWindowTests.swift */; };
 		AFC4BDE68C435C726F111AD3 /* BunnyStorageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54633CD91181CF05510BF3A7 /* BunnyStorageModels.swift */; };
 		AC9E9F0C9862FDD534FFBEB8 /* BunnyStorageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54633CD91181CF05510BF3A7 /* BunnyStorageModels.swift */; };
 		93960FA99470C7CC6129899A /* AppLifecycleController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED71EDFA7D2577C504F1143 /* AppLifecycleController.swift */; };
@@ -84,9 +105,12 @@ A40000000000000000000077 = {isa = PBXBuildFile; fileRef = A300000000000000000000
 		F219C0274590DA45E4BEF1EA /* LocalioBCTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LocalioBCTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F783A8804752F0C2ADEDFF3 /* LocalioBCApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioBCApp.swift; sourceTree = "<group>"; };
 		690B8E4FEDECE4004538ECE9 /* AspectRatioPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AspectRatioPreset.swift; sourceTree = "<group>"; };
+		12A18FDC98204BBC88458379 /* LocalioSoundModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioSoundModels.swift; sourceTree = "<group>"; };
 		ECE33A8F3AF5B6982F7F92BA /* VideoClip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoClip.swift; sourceTree = "<group>"; };
 		2A027EF4D6FFD3D0EB87E4D6 /* ExportSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportSettings.swift; sourceTree = "<group>"; };
 		3115E048F2B3F7B3619FF68A /* VideoInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoInspector.swift; sourceTree = "<group>"; };
+		A0D0F3202C324E859E9B7EB2 /* LocalioSoundAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioSoundAPI.swift; sourceTree = "<group>"; };
+		205358E34742439C8A5D828D /* ClipMusicPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMusicPlayback.swift; sourceTree = "<group>"; };
 		8A5E655B406BC3E652B49BC2 /* CompositionBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositionBuilder.swift; sourceTree = "<group>"; };
 		5FBC69561FD761E54C92FBFE /* VideoExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoExporter.swift; sourceTree = "<group>"; };
 		B632166D0A079A5A85FED42B /* EditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorViewModel.swift; sourceTree = "<group>"; };
@@ -94,7 +118,15 @@ A40000000000000000000077 = {isa = PBXBuildFile; fileRef = A300000000000000000000
 		9FEAE493B90C958129E124B0 /* CropOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CropOverlayView.swift; sourceTree = "<group>"; };
 		A43A5D968A674507285124E3 /* TimelineTrimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineTrimView.swift; sourceTree = "<group>"; };
 		5D6CC9309BDD5B15A1E55607 /* ExportSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportSidebarView.swift; sourceTree = "<group>"; };
+		6C30C7439FAE47748463CBDF /* LocalioSoundGenerationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioSoundGenerationView.swift; sourceTree = "<group>"; };
+		63922C575ADC4E478AB0E228 /* LocalioSoundSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioSoundSettings.swift; sourceTree = "<group>"; };
+		A3CBED41659E47F4B98799F3 /* ClipMusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMusicView.swift; sourceTree = "<group>"; };
+		5796CFEE2F31464887CB7BC7 /* SoundCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCatalogView.swift; sourceTree = "<group>"; };
+		9963FC7523EE423C869D346B /* SoundMixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundMixView.swift; sourceTree = "<group>"; };
+		B4040C08129D46DCA21A9A2B /* SoundCloudExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCloudExportView.swift; sourceTree = "<group>"; };
 		0382DB39033D3421A4467D1D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A2BCCA77F35A4763B5B47B74 /* LocalioSoundAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalioSoundAPITests.swift; sourceTree = "<group>"; };
+		951F657483864D14AFFBAC7F /* ClipMusicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMusicTests.swift; sourceTree = "<group>"; };
 		C812B2DEF452B29CF56DD12A /* VideoPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPipelineTests.swift; sourceTree = "<group>"; };
 		CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3FB6BD64A997C517BC11CC6E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -111,6 +143,7 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 		A40000000000000000000006 /* LocalioBC-Direct.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LocalioBC-Direct.entitlements; sourceTree = "<group>"; };
 		A40000000000000000000007 /* AppStore/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "AppStore/Info.plist"; path = AppStore/Info.plist; sourceTree = SOURCE_ROOT; };
 		A50000000000000000000002 /* AppUpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateTests.swift; sourceTree = "<group>"; };
+		AC79C8EEBBE541A48554A102 /* EditorWindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorWindowTests.swift; sourceTree = "<group>"; };
 		54633CD91181CF05510BF3A7 /* BunnyStorageModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BunnyStorageModels.swift; sourceTree = "<group>"; };
 		AED71EDFA7D2577C504F1143 /* AppLifecycleController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLifecycleController.swift; sourceTree = "<group>"; };
 		0A69D55230AA12F96C33A2F0 /* BunnyFileHasher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BunnyFileHasher.swift; sourceTree = "<group>"; };
@@ -171,6 +204,7 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				54633CD91181CF05510BF3A7 /* BunnyStorageModels.swift */,
 				690B8E4FEDECE4004538ECE9 /* AspectRatioPreset.swift */,
                 A10000000000000000000002 /* AppPreferences.swift */,
+				12A18FDC98204BBC88458379 /* LocalioSoundModels.swift */,
 				ECE33A8F3AF5B6982F7F92BA /* VideoClip.swift */,
 				2A027EF4D6FFD3D0EB87E4D6 /* ExportSettings.swift */,
 			);
@@ -187,6 +221,8 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				AED71EDFA7D2577C504F1143 /* AppLifecycleController.swift */,
 				A40000000000000000000002 /* AppUpdateController.swift */,
 				3115E048F2B3F7B3619FF68A /* VideoInspector.swift */,
+				A0D0F3202C324E859E9B7EB2 /* LocalioSoundAPI.swift */,
+				205358E34742439C8A5D828D /* ClipMusicPlayback.swift */,
 				8A5E655B406BC3E652B49BC2 /* CompositionBuilder.swift */,
 				5FBC69561FD761E54C92FBFE /* VideoExporter.swift */,
 			);
@@ -209,6 +245,12 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				9FEAE493B90C958129E124B0 /* CropOverlayView.swift */,
 				A43A5D968A674507285124E3 /* TimelineTrimView.swift */,
 				5D6CC9309BDD5B15A1E55607 /* ExportSidebarView.swift */,
+				6C30C7439FAE47748463CBDF /* LocalioSoundGenerationView.swift */,
+				63922C575ADC4E478AB0E228 /* LocalioSoundSettings.swift */,
+				A3CBED41659E47F4B98799F3 /* ClipMusicView.swift */,
+				5796CFEE2F31464887CB7BC7 /* SoundCatalogView.swift */,
+				9963FC7523EE423C869D346B /* SoundMixView.swift */,
+				B4040C08129D46DCA21A9A2B /* SoundCloudExportView.swift */,
 				0382DB39033D3421A4467D1D /* ContentView.swift */,
                 A10000000000000000000004 /* SettingsView.swift */,
                 A20000000000000000000002 /* DesignSystem.swift */,
@@ -220,8 +262,11 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 			isa = PBXGroup;
 			children = (
 				3CD18F1E4014297D82ED83B5 /* EditorBunnyHandoffTests.swift */,
+				AC79C8EEBBE541A48554A102 /* EditorWindowTests.swift */,
 				F78A64743738DDAB556B3563 /* BunnyUploadTests.swift */,
 				0321C2389C9F61C3D2FAD06F /* BunnyStorageTransportTests.swift */,
+				A2BCCA77F35A4763B5B47B74 /* LocalioSoundAPITests.swift */,
+				951F657483864D14AFFBAC7F /* ClipMusicTests.swift */,
 				C812B2DEF452B29CF56DD12A /* VideoPipelineTests.swift */,
 				A50000000000000000000002 /* AppUpdateTests.swift */,
 			);
@@ -323,9 +368,12 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
                 A10000000000000000000003,
                 A20000000000000000000001,
 				CEDC9B47575FBAB6D13BF60D /* AspectRatioPreset.swift in Sources */,
+				B8605CFDE31F4DA4BC6BCF08 /* LocalioSoundModels.swift in Sources */,
 				80C5957F0A2ECCA0655672AF /* VideoClip.swift in Sources */,
 				0B1907E8CFC71E41658B36C5 /* ExportSettings.swift in Sources */,
 				409612F9E183DE236E5D70CD /* VideoInspector.swift in Sources */,
+				CAA5CBA8C50441F5B6C9BDDB /* LocalioSoundAPI.swift in Sources */,
+				AB71EF1502DB49FAA0EC6510 /* ClipMusicPlayback.swift in Sources */,
 				0773296AE927888450EE88E8 /* CompositionBuilder.swift in Sources */,
 				D52A7A2F44B1CF55A3BF3243 /* VideoExporter.swift in Sources */,
 				02A16E1C61D4667B7A74B8C5 /* EditorViewModel.swift in Sources */,
@@ -333,14 +381,23 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				072913ED7CC3276C709E6B33 /* CropOverlayView.swift in Sources */,
 				B7E9B1C95F01DED0C8CB5C9B /* TimelineTrimView.swift in Sources */,
 				6E9725FE8B1BA68D0F317971 /* ExportSidebarView.swift in Sources */,
+				B3016184DF6B493195790F93 /* LocalioSoundGenerationView.swift in Sources */,
+				0B2712F120954448837486B9 /* LocalioSoundSettings.swift in Sources */,
+				BD611C11210A459ABE78B5FA /* ClipMusicView.swift in Sources */,
+				E8DC49954D844E058968FDFE /* SoundCatalogView.swift in Sources */,
+				BE13B7F1B63E409E995FD054 /* SoundMixView.swift in Sources */,
+				332704371FDB4875875D2F7B /* SoundCloudExportView.swift in Sources */,
 				F7D62745C80E00A1CEF8A549 /* ContentView.swift in Sources */,
 			); runOnlyForDeploymentPostprocessing = 0;
 		};
 		404CA01F755C58722EDD73EB /* Sources */ = {
 			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				BDAB3A141566357BEB8FEA20 /* EditorBunnyHandoffTests.swift in Sources */,
+				AC79C8EEBBE541A48554A101 /* EditorWindowTests.swift in Sources */,
 				13A928FDE990F7AC2106AEAB /* BunnyUploadTests.swift in Sources */,
 				868DADBFE1D45D6434E83B39 /* BunnyStorageTransportTests.swift in Sources */,
+				7B48DA7A27FA445491330639 /* LocalioSoundAPITests.swift in Sources */,
+				35EF6BA6A69946E98F16B361 /* ClipMusicTests.swift in Sources */,
 				A0687C7E9F67123FD97CA6F9 /* VideoPipelineTests.swift in Sources */,
 				A50000000000000000000001 /* AppUpdateTests.swift in Sources */,
 			); runOnlyForDeploymentPostprocessing = 0;
@@ -352,7 +409,7 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				7233723B8A2BF5AB26436208 /* BunnyStoragePersistence.swift in Sources */,
 				01B169BC00709701B784F9A4 /* BunnyFileHasher.swift in Sources */,
 				7F99FA60EE0561BE92103EFF /* AppLifecycleController.swift in Sources */,
-				AC9E9F0C9862FDD534FFBEB8 /* BunnyStorageModels.swift in Sources */,A40000000000000000000064, A40000000000000000000065, A40000000000000000000066, A40000000000000000000067, A40000000000000000000068, A40000000000000000000069, A4000000000000000000006A, A4000000000000000000006B, A4000000000000000000006C, A4000000000000000000006D, A4000000000000000000006E, A4000000000000000000006F, A40000000000000000000070, A40000000000000000000071, A40000000000000000000072, A40000000000000000000073); runOnlyForDeploymentPostprocessing = 0; };
+				AC9E9F0C9862FDD534FFBEB8 /* BunnyStorageModels.swift in Sources */,A40000000000000000000064, A40000000000000000000065, A40000000000000000000066, A40000000000000000000067, A40000000000000000000068, 8D1478FB423046E5B866DB34, A40000000000000000000069, A4000000000000000000006A, A4000000000000000000006B, 72C60FCA8F534AA39690E36B, 0A7D69B31F7A491EBB5EB519, A4000000000000000000006C, A4000000000000000000006D, A4000000000000000000006E, A4000000000000000000006F, A40000000000000000000070, A40000000000000000000071, A40000000000000000000072, 1A734D284CBC435D96E6D445, 5CC76D4B3B9646D9AD4E4FB7, 836C5DCF5B334B0F8E2714AB, F531447905D84A1EAEF7873C, 65D68E75B6B042FDBE8D4B34, DA767BDA6C6F4EBCB1D81C8E, A40000000000000000000073); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -412,11 +469,11 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 12;
 				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			}; name = Debug; };
@@ -428,11 +485,11 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 9;
+				CURRENT_PROJECT_VERSION = 12;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			}; name = Release; };
@@ -484,13 +541,13 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
 				CODE_SIGN_STYLE = Manual;
                 DEVELOPMENT_TEAM = 4RY8J45UR3;
                 ENABLE_APP_SANDBOX = YES;
-                CURRENT_PROJECT_VERSION = 9;
+                CURRENT_PROJECT_VERSION = 12;
 				COMBINE_HIDPI_IMAGES = YES;
 
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			}; name = AppStore; };
@@ -514,8 +571,8 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
                 ENABLE_APP_SANDBOX = YES;
                 ENABLE_HARDENED_RUNTIME = NO;
                 COMBINE_HIDPI_IMAGES = YES;
-                CURRENT_PROJECT_VERSION = 10;
-                MARKETING_VERSION = 1.3.0;
+                CURRENT_PROJECT_VERSION = 12;
+                MARKETING_VERSION = 1.4.0;
                 INFOPLIST_FILE = AppStore/Info.plist;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;
@@ -532,8 +589,8 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
                 ENABLE_APP_SANDBOX = YES;
                 ENABLE_HARDENED_RUNTIME = YES; CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
                 COMBINE_HIDPI_IMAGES = YES;
-                CURRENT_PROJECT_VERSION = 10;
-                MARKETING_VERSION = 1.3.0;
+                CURRENT_PROJECT_VERSION = 12;
+                MARKETING_VERSION = 1.4.0;
                 INFOPLIST_FILE = AppStore/Info.plist;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;
@@ -550,8 +607,8 @@ A30000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text; pa
                 ENABLE_APP_SANDBOX = YES;
                 ENABLE_HARDENED_RUNTIME = YES; CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
                 COMBINE_HIDPI_IMAGES = YES;
-                CURRENT_PROJECT_VERSION = 10;
-                MARKETING_VERSION = 1.3.0;
+                CURRENT_PROJECT_VERSION = 12;
+                MARKETING_VERSION = 1.4.0;
                 INFOPLIST_FILE = AppStore/Info.plist;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = com.localiobvideo.app;

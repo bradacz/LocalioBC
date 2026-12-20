@@ -27,7 +27,8 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 26) {
                         if selectedTab == 0 { generalContent }
                         else if selectedTab == 1 { aboutContent }
-                        else { BunnyStorageView() }
+                        else if selectedTab == 2 { BunnyStorageView() }
+                        else { LocalioSoundSettings() }
                     }
                     .padding(28)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -36,7 +37,7 @@ struct SettingsView: View {
                 Divider()
                 HStack(spacing: 7) {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.secondary)
-                    Text(selectedTab == 2 ? tr("Připojení potvrďte tlačítkem Uložit připojení.") : tr("Změny se ukládají automaticky."))
+                    Text(selectedTab >= 2 ? tr("Připojení potvrďte tlačítkem Uložit připojení.") : tr("Změny se ukládají automaticky."))
                         .foregroundStyle(.secondary)
                     Spacer()
                     Button(tr("Zavřít")) { dismiss() }
@@ -70,6 +71,7 @@ struct SettingsView: View {
             navigationItem(tr("Obecné"), icon: "slider.horizontal.3", tab: 0)
             navigationItem(tr("O aplikaci"), icon: "info.circle", tab: 1)
             navigationItem("Bunny Storage", icon: "externaldrive.badge.icloud", tab: 2)
+            navigationItem("LocalioSound", icon: "music.note", tab: 3)
             Spacer()
             VStack(alignment: .leading, spacing: 5) {
                 Text(tr("Verze %@", version))
@@ -315,7 +317,8 @@ struct SettingsView: View {
         "MP4 a MOV, kodeky H.264 a HEVC, volitelné omezení rozlišení.",
         "Bezeztrátový export kompatibilního klipu bez změny obrazu.",
         "Předvolby kvality, cílová velikost v MB a odhad výstupní velikosti.",
-        "Odstranění zvukových stop, průběh exportu a možnost zrušení.",
+        "Ztlumení původního zvuku jednotlivých klipů nebo celého videa.",
+        "Hudba z LocalioSound, úprava hlasitostí a přizpůsobení délky videa skladbě.",
         "Volitelné nahrání hotových exportů na vlastní Bunny Storage s průběhem, opakováním a CDN odkazy.",
         "České a anglické rozhraní; světlý, tmavý nebo systémový vzhled."
     ]
@@ -329,7 +332,8 @@ private struct PrivacyPolicyView: View {
             Text(tr("Zásady ochrany soukromí")).font(.title2.bold())
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(tr("Videa a zvuk se upravují a exportují pouze na vašem Macu. Aplikace nepoužívá analytické SDK ani reklamní identifikátory."))
+                    Text(tr("Běžné úpravy a export probíhají na Macu. Aplikace nepoužívá analytické SDK ani reklamní identifikátory."))
+                    Text(tr("Při otevření knihovny se spojíte s LocalioSound. Služba obdrží vyhledávací a tvůrčí zadání, například délku, popis a text skladby. Klíč zůstává v Klíčence a slouží k ověření. Záznam použití skladeb je volitelný. Při potvrzeném online exportu se do služby odešle upravený klip a vytvořená skladba může být zveřejněna."))
                     Text(tr("Aplikace přistupuje pouze k souborům a složkám, které vyberete nebo přetáhnete do okna. Dočasné soubory používá pro zpracování videa; nastavení jazyka a vzhledu ukládá lokálně."))
                     Text(tr("Pouze pokud nastavíte Bunny Storage a výslovně spustíte nahrávání, odešle LocalioBC vybrané hotové exporty přes HTTPS do vašeho úložiště Bunny.net. Přenesou se soubory, jejich názvy a technické údaje požadavku včetně IP adresy. Dostupnost přes CDN závisí na nastavení vašeho účtu Bunny.net."))
                     Text(tr("Heslo Storage Zone se ukládá do Klíčenky macOS a při přenosu slouží k ověření u Bunny.net. Nastavení připojení, seznam přenosů a oprávnění k exportovaným souborům se ukládají lokálně, aby bylo možné přenos opakovat. Ukládání a CDN provoz hradíte Bunny.net ze svého účtu."))

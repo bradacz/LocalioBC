@@ -1,21 +1,25 @@
-LocalioBC 1.3.0 (10) is a simple, quick video-cropping utility for macOS. This is a one-time paid Mac App Store purchase (EUR 4.99 in the selected euro storefront), with no app subscription, in-app purchase, app account or analytics. The MIT license is bundled and available in About. Sparkle and all updater helpers are physically excluded; Store updates are handled by Apple.
+LocalioBC 1.4.0 (12) is a native Mac video editor. The app is a one-time purchase. It contains no in-app purchases or subscription checkout. Apple delivers Store updates. This build retains the Window > LocalioBC command added in response to Guideline 4.
 
-No sign-in or demo account is needed for import, editing, previews or local export. These functions work offline. Version 1.3.0 adds an optional client for the user's own Bunny Storage account; it does not create a Localio Labs account or send media through our servers. Bunny Storage and CDN usage are separate services billed by Bunny.net to that user. The app does not charge an upload fee or unlock editing features through Bunny signup. The labelled affiliate signup link opens in the external default browser with the same public referral code for every user, without app/device identifiers, click telemetry, browser SDKs or embedded web views. Registration and billing take place on Bunny's website.
+LOCAL REVIEW
+No account or internet access is required for importing, trimming, cropping, changing speed, muting original audio or standard local export. The demo-clips.zip attachment contains two original silent five-second MOV files. Use a video with sound to test original audio.
 
-Review attachment demo-clips.zip contains two original five-second 1280x720 QuickTime clips generated for this app, with no audio. You may also use your own MP4, MOV or M4V, including a file with audio.
+1. Import both clips and press Command-W. Choose Window > LocalioBC to reopen the same editor with your selection preserved.
+2. Trim a clip, choose a crop ratio and select Apply to clip or Apply to all. Commit or cancel a pending crop before export. Switch between Clip and Output.
+3. Adjust speed from 0.25x to 4x. Original pitch follows speed. Press 1x to reset. The speaker button mutes the selected clip. Remove original audio mutes all clips. Both keep added music.
+4. Export to MP4 or MOV. Each clip separately creates a new subfolder with numbered files. Lossless export requires compatible clips without music, cropping, speed or resolution changes.
 
-Suggested review steps:
-1. Import clips using the file picker or Finder drag-and-drop. Select a clip and shorten its interval in the timeline. Set speed smoothly from 0.25x to 4x; 1x resets it. Preview/export use the same speed and audio pitch changes with speed.
-2. Choose an aspect ratio, move/resize the crop and select Apply to clip or Apply to all. Confirm/cancel pending crops before export. Clip/Output switches source/composed preview.
-3. Export one merged MP4/MOV, then Each clip separately. The latter creates a unique subfolder with numbered final files. Remove audio produces files without an audio track.
-4. Settings supports light/dark/system appearance and Czech/English/system language. About includes privacy information, the public privacy policy and MIT license.
-5. Optional Bunny setup is in Settings > Bunny Storage. Enter a Storage Zone name, primary region, folder, HTTPS CDN URL and zone write password (not an account-wide API key). This optional feature requires the user's own Bunny account/credentials and is unnecessary for all local features. The password is stored in macOS Keychain and not displayed after saving.
-6. After a completed local export choose Upload to Bunny.net. Review files, sizes and destination before pressing Upload. Export alone never starts networking. The HTTPS queue supports progress, cancel and retry; completed files offer copy/open CDN links. Restarted transfers wait for explicit retry. CDN visibility follows the user's Pull Zone configuration. Disconnect removes the local profile/password, not remote files; remote deletion is managed in the user's Bunny account.
+OPTIONAL LOCALIOSOUND SERVICE
+Choose Music > Library after selecting a clip. Browsing and searching the public catalog requires internet access but no account. Playback, adding tracks, favorites, suggestions, generation and online export require a separate active paid LocalioSound plan. The editor uses a workspace API key with music:read and music:write access. In Settings > LocalioSound, enter a key with those permissions and choose Save connection.
 
-The sandbox uses user-selected file access, app-scoped bookmarks for explicitly queued final exports and outgoing network access for Bunny HTTPS. No camera, microphone, screen recording, Full Disk Access or Accessibility permission is needed. Configuration, bookmarks and queue history stay local; videos remain local unless explicitly uploaded. App Privacy declares optional Photos or Videos and Audio Data for App Functionality, linked to the user's Bunny account, not used for tracking. Localio Labs receives neither the media nor the Storage Zone password.
+5. Open Music > Library, filter for 15 s, preview a recording, then choose Select. In Mix, set the track start to zero. For an untrimmed five-second demo clip, Fit video to music slows it to about 0.33x for a 15-second recording. Fit music to video trims or loops music instead. Check levels and fades, preview, then Apply to clip. Standard export mixes on the Mac.
+6. Music > Create can generate 15- or 30-second instrumental or vocal tracks. Generation may consume credits. LocalioSound uses Cloudflare AI for drafting lyrics and RunPod for generation. Inputs include the description, settings and any lyrics. Use only non-sensitive test material. Generated tracks start private. My tracks allows sharing or hiding them.
+7. Export MP4 online is separate and requires confirmation. It uploads the edited clip (10 to 30 seconds, up to 40 MiB) to LocalioSound for a server mix and can count against plan limits. The first successful online export of a new track shares that recording by default, including vocals, in the shared catalog. It does not publish the video. Local export does not trigger sharing.
+8. Track usage logging is off by default. Enabling it sends the public track ID, a random clip ID and attach, remove or export events for usage receipts.
 
-Scope: no project save/load, public content feed, messaging or executable downloads. Target-size estimates depend on encoder overhead; lossless trims can depend on keyframes. HEVC depends on the Mac.
+OPTIONAL BUNNY STORAGE
+Settings > Bunny Storage accepts a Storage Zone, region, folder, CDN URL and zone write password. After export choose Upload to Bunny.net, review the destination and confirm to start a transfer. Bunny bills storage and CDN use separately. The affiliate signup link opens in the external browser.
 
-Public support: https://localiobc.mylocalio.com/support/
-Public privacy: https://localiobc.mylocalio.com/privacy/
-Private App Review contact is supplied separately in App Store Connect.
+Service credentials are stored in macOS Keychain. Disconnect removes the local credential. The sandbox allows selected files, bookmarks for queued exports and outbound HTTPS. No camera, microphone or screen recording permission is needed.
+
+Support https://localiobc.mylocalio.com/support/
+Privacy https://localiobc.mylocalio.com/privacy/

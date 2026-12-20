@@ -1,66 +1,60 @@
-# App privacy and submission answers — 1.3.0 (9)
+# App privacy and review checklist for LocalioBC 1.4.0 (12)
 
-Prepared on 15 November 2026 for the Bunny-enabled Mac App Store edition. This document describes source behavior and the intended submission answers; [STATUS.md](STATUS.md) records what was actually uploaded or submitted. The historical 1.2.1 (7) package and its local-only privacy answers are not the current release candidate. The first local 1.3.0 (8) archive is retained unchanged; build 9 aligns the manifest with the optional media-upload disclosure.
+Prepared on 20 December 2026 for the Mac App Store build. This checklist describes the source and proposed disclosures. [STATUS.md](STATUS.md) records the verified distribution state. Uploading a package and updating the app's privacy answers in App Store Connect are separate operations.
 
-## Data inventory
+The 1.3.0 Store submission predates LocalioSound. Its two media data types covered optional Bunny uploads. Earlier answers about a local-only editor, absence of outside content and lack of AI features do not cover the new build.
 
-| Function | Data and destination | Retention/control |
+## Data flows and user choices
+
+| Action | Data and destination | Controls and retention |
 | --- | --- | --- |
-| Import, edit, preview, export | User-selected local video/audio, processed on the Mac | No account or network is required. Source files are preserved. |
-| Optional Bunny upload | Final video, including its audio if retained, filename/path, byte length and SHA-256 checksum, directly over HTTPS to the user's configured Bunny Storage region/account | Only after explicit confirmation. Bunny retains the uploaded object under the user's account and terms; CDN visibility follows that user's Pull Zone configuration. Localio Labs does not receive the file. |
-| Bunny authentication | Storage Zone write password, sent in the authenticated HTTPS request to Bunny | Stored locally in macOS Keychain; never placed in a URL, exported configuration or app telemetry. Disconnect removes the local saved credential, not remote objects. |
-| Local transfer queue | Profile, source-file fingerprints, security-scoped bookmarks, progress/history and CDN links | Stored in the app container. Restored interrupted transfers require an explicit retry. |
-| Affiliate signup | A public referral code shared by all users, opened in the external browser | No app/device identifier, advertising ID, embedded browser, affiliate SDK or click telemetry is supplied by the app. Bunny controls subsequent registration, website cookies and billing. |
-| App Store purchase | Handled outside the app by Apple | No payment details are received by LocalioBC. |
+| Local import, editing, preview and standard export | Selected videos and audio are processed on the Mac. AVFoundation mixes any downloaded music locally. | The editor works offline without an account. Standard export preserves source files and keeps the video on the Mac. An optional usage receipt can be sent separately. |
+| Open Music and search | LocalioSound receives the search text and filters. Suggestions can include clip length, speech preference, genre, tempo, mood and project ID. | The public list works without an account. Searching and recommendations do not upload the video. The API handlers use these inputs to answer the request. |
+| Connect LocalioSound | The API key authenticates HTTPS requests to LocalioSound. The service associates actions with a workspace. The app can read plan and credit information. | An active paid plan and a personal key with music:read and music:write access enable the connected tools. macOS Keychain stores the key. Disconnect removes the local key. Revoke the key or manage the account separately on LocalioSound. |
+| Select, save or share a track | LocalioSound serves audio and metadata, records favorites and manages track visibility. The app downloads temporary audio files. | Favorites are private. Sharing a track makes its recording, including sung words, available to other users. A manually shared title may be visible. Hiding a track removes it from the library. Existing downloads may remain. |
+| Request English lyrics | After a confirmation alert, LocalioSound sends the description and musical settings to Cloudflare AI to draft English lyrics. | Canceling the alert leaves the draft unchanged and sends no lyrics request. The app also asks before replacing existing lyrics. No video accompanies the request. |
+| Generate music | A separate confirmation alert names RunPod and shows the credit cost. LocalioSound sends an adapted prompt, job ID, musical settings and any lyrics to RunPod for generation. | Canceling the alert prevents submission. Generation may consume credits. No video accompanies the request. LocalioSound saves the new track privately by default. It retains prompts, lyrics, private recordings and job history for the account lifetime. |
+| Record usage | For shared music, LocalioSound receives the track ID, a random clip ID and an attach, remove or export event linked to the workspace. The service stores a usage receipt. | Off by default. The user can disable it in Settings > LocalioSound. The event excludes the clip filename and media. Disabling future reporting does not erase existing server records. |
+| Confirm Export MP4 online | The app renders a trimmed, processed clip with source audio if retained, then uploads it to LocalioSound. The media service uses it with track, project and draft IDs, an offset, speech preference and attenuation to create a server mix. | Requires confirmation, a 10–30 second clip and a source file up to 40 MiB. Plan limits may apply. The uploaded source is accessible for 24 hours and the result for 30 days. Deletion is scheduled after expiry and physical removal can follow later. |
+| First successful online export of a new generated track | By default LocalioSound shares the recording under a neutral title, including audible lyrics. It does not publish the video, original prompt or separate written lyrics. | The app warns about potential sharing before upload. A user can choose local export to avoid automatic sharing. Closing a progress window cannot recall an accepted remote job. |
+| Confirm Bunny upload | Final video with retained sound, filename, path, length and checksum go directly over HTTPS to the user's configured Bunny Storage account. The Storage Zone password authenticates the request. | The password stays in Keychain between requests. The local queue holds bookmarks, fingerprints, progress, history and CDN links. Bunny retains the remote file under its own terms. Disconnect removes the local credential. CDN visibility follows the Pull Zone settings. |
+| Affiliate signup and service accounts | Bunny's external signup URL has a common public referral code. The app supplies no per-user or device identifier to the referral link. Account management opens outside the app. | The app embeds no advertising SDK or web browser. Apple handles the app purchase. LocalioBC does not receive payment card details. |
 
-## Prepared App Privacy label
+Review [LocalioSound's privacy policy](https://localiosound.com/privacy/) and [music terms](https://localiosound.com/terms/) for the service's retention, removal and licensing conditions. Keep sensitive information out of prompts and lyrics. Verify the app's [English](https://localiobc.mylocalio.com/privacy/) and [Czech](https://localiobc.mylocalio.com/cs/privacy/) disclosures and the in-app summary under Settings > About > Privacy Policy against the final binary.
 
-**Data collected: Yes.** Declare only:
+## App Privacy and bundled manifest
 
-| Apple category | Purpose | Linked to user | Used for tracking |
-| --- | --- | --- | --- |
-| User Content → Photos or Videos | App Functionality | Yes | No |
-| User Content → Audio Data | App Functionality | Yes | No |
+The proposed answer to data collection is **Yes**. All five types in `PrivacyInfo.xcprivacy` serve **App Functionality**, are **linked to the user** through the relevant service account and are **not used for tracking**.
 
-The label covers optional uploads, including video sound. Association with the user's Bunny account supports Linked to User; the app does not anonymize that stored content. Local-only editing, Keychain storage and local queue history do not themselves constitute off-device collection. Do not infer contact, purchase, analytics, location or device-ID collection from these features. The per-file random identifier is not a user identifier.
-
-This classification applies Apple's published rules to LocalioBC; Apple does not provide a Bunny-specific ruling. Its media-upload FAQ requires the relevant media category, and the collection/optional-disclosure rules do not give a blanket exemption for a user-initiated transfer or customer-owned account. The app must therefore not reuse the historical Data Not Collected answer. See [App privacy details](https://developer.apple.com/app-store/app-privacy-details/) (Data collection, Optional disclosure, Data linked to the user, and Additional guidance: free-form fields/media uploads), checked 15 November 2026.
-
-The affiliate link contains no per-user app data and is not an analytics integration. Under the observed implementation, do not mark the uploaded media as used for advertising or tracking. If referral implementation or Bunny-side use changes to link app user/device data for advertising measurement, reassess the label and ATT before release.
-
-Public policies explain the optional transfer and distinguish Bunny's retention from Localio Labs:
-
-- English: https://localiobc.mylocalio.com/privacy/
-- Czech: https://localiobc.mylocalio.com/cs/privacy/
-- In-app summary: Settings → About → Privacy Policy.
-
-## Privacy manifest
-
-`PrivacyInfo.xcprivacy` declares no tracking and no tracking domains. It declares exactly `NSPrivacyCollectedDataTypePhotosorVideos` and `NSPrivacyCollectedDataTypeAudioData`, both with `NSPrivacyCollectedDataTypeLinked = true`, `NSPrivacyCollectedDataTypeTracking = false`, and the sole purpose `NSPrivacyCollectedDataTypePurposeAppFunctionality`. The final signed binary must contain this aligned manifest. Apple's [TN3184](https://developer.apple.com/documentation/technotes/tn3184-adding-data-collection-details-to-your-privacy-manifest) and [collected-data type values](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacycollecteddatatypes/nsprivacycollecteddatatype) define the structure and exact constants.
-
-Required-reason API declarations are unchanged:
-
-| Category | Reasons | Actual use |
+| App Store Connect type | Manifest value | Why it applies |
 | --- | --- | --- |
-| User defaults | CA92.1 | Local language/appearance preferences in the app's own defaults |
-| File metadata/timestamps | 3B52.1, C617.1 | Inspect user-selected sources/outputs, detect changed queued files and manage temporary files. File timestamps and local preferences are not uploaded. |
+| User Content → Photos or Videos | `NSPrivacyCollectedDataTypePhotosorVideos` | Confirmed Bunny uploads and LocalioSound online renders |
+| User Content → Audio Data | `NSPrivacyCollectedDataTypeAudioData` | Audio retained in uploaded clips and music stored by the connected service |
+| User Content → Other User Content | `NSPrivacyCollectedDataTypeOtherUserContent` | Saved titles, prompts, lyrics and creative inputs |
+| Identifiers → User ID | `NSPrivacyCollectedDataTypeUserID` | Workspace identity associated with authenticated operations |
+| Usage Data → Product Interaction | `NSPrivacyCollectedDataTypeProductInteraction` | Saved favorites, job activity and optional track usage receipts |
 
-## Age rating and content rights
+The manifest declares `NSPrivacyTracking = false` and an empty tracking-domain list. Each entry sets `NSPrivacyCollectedDataTypeLinked = true`, `NSPrivacyCollectedDataTypeTracking = false` and `NSPrivacyCollectedDataTypePurposeAppFunctionality` as its sole purpose. Verify the packaged manifest against the [Apple data type list](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacycollecteddatatypes/nsprivacycollecteddatatype) and [TN3184](https://developer.apple.com/documentation/technotes/tn3184-adding-data-collection-details-to-your-privacy-manifest).
 
-Answer the current questionnaire from the actual app. Advertising is **Yes** because the clearly identified affiliate signup promotes an external paid service. This is not an advertising SDK or ad network. Apple defines advertising as paid product/service promotion and calculates regional ratings; do not hard-code the previous 4+ rating or suppress a changed regional result. See [age rating definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/).
+Under [Apple's App Privacy definitions](https://developer.apple.com/app-store/app-privacy-details/), optional uploads or ongoing opt-in reporting can still count as collection. On-device preferences, local queue history and local audio processing do not themselves transmit data. A random clip identifier identifies an edit. The service workspace links stored activity to an account.
 
-There is no embedded unrestricted browser, public feed, messaging, social discovery, gambling or health feature. User uploads target their own storage; the app does not broadly redistribute or display other users' content. Built-in/reviewer demo content is original geometric artwork. The owner previously confirmed content rights and absence of objectionable content; use None/No for the corresponding mature-content descriptors. Do not claim rights over users' own media.
+Before publishing answers, confirm the service and its processors retain no additional app data beyond the stated purposes. In particular, check request logs for retained search text, identifiers or diagnostics, and whether recommendations or reporting use retained data for analytics or personalization. Reassess the label and manifest if any such use is confirmed. Review tracking and App Tracking Transparency again if the affiliate implementation begins linking user or device data across services for ad measurement.
 
-## Export compliance
+Follow [Manage app privacy](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) to review the product-page responses separately in App Store Connect. Compare the preview with the five rows above before an authorized publisher confirms the answers.
 
-`ITSAppUsesNonExemptEncryption = NO` remains the prepared answer. LocalioBC **does use encrypted networking**: Bunny uploads and verification use HTTPS/TLS supplied by Apple's system networking APIs, credentials use macOS Keychain, and checksums use system CryptoKit SHA-256. It includes no proprietary encryption, bundled non-system TLS implementation, VPN, secure-messaging service or DRM. Answer any question about use of encryption accurately; the false flag means no non-exempt encryption, not an absence of TLS.
+### Required-reason APIs
 
-Apple's [encryption documentation table](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) states that encryption limited to the Apple operating system requires no App Store Connect documentation. Recheck the current questionnaire against the final binary. See also [export-compliance overview](https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/).
+| Category | Reasons | Local use |
+| --- | --- | --- |
+| User defaults | CA92.1 | App preferences, usage logging choice, pending generation IDs and retry state |
+| File timestamps | 3B52.1, C617.1 | Inspect selected files, detect changes to queued files and manage temporary files |
 
-## Licensing, paid distribution and review access
+## Before requesting review
 
-Code is MIT licensed; the full notice is bundled and available in About. MIT permits paid distribution. Use the standard Apple EULA unless the Account Holder supplies an approved custom EULA. The App Store edition is a one-time EUR 4.99 purchase with Apple-generated local equivalents; it has no app subscription or IAP. Bunny's separately billed storage/CDN account is optional and does not unlock local features. App Store updates are delivered by Apple; Sparkle, its configuration/helpers and mach exceptions are physically excluded.
-
-No app account or demo login is needed for all local functionality. Optional live Bunny transfers need the reviewer's own Storage Zone credentials; the public review notes explain this openly. Do not put a password, private review contact, account identifier or private App Store Connect URL into this repository. If Apple requests a dedicated test Storage Zone, provide its limited access details privately through App Review.
-
-Account-wide agreements, trader information, banking/tax and the current review state must be verified in App Store Connect. Their latest observed state belongs in STATUS.md and ignored private records, not inferred from a successful archive/export.
+1. **Content rights.** The app accesses a shared music catalog, including user-generated recordings. Obtain confirmation that the catalog, lyrics, recordings and applicable provider agreements permit the intended use and distribution in each storefront. Review [Apple's Content Rights field](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information/). LocalioBC's MIT license covers the application code. Each recording has its own terms.
+2. **Age rating and moderation.** Review the [age rating definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/). Advertising applies to the Bunny affiliate promotion. User-Generated Content applies to shared recordings. Assess the actual range of possible lyrics and audio. Confirm filtering, reporting, timely moderation, blocking abusive users and accessible contact details under [Guideline 1.2](https://developer.apple.com/app-store/review/guidelines/#user-generated-content). A favorite button or hiding one's own recording does not provide abuse reporting.
+3. **AI disclosure and consent.** Verify that declining each provider alert prevents the corresponding request. Check the Cloudflare AI, RunPod and online export disclosures in both languages against the recipients and retention above. Review [Guideline 5.1](https://developer.apple.com/app-store/review/guidelines/#privacy) before submission.
+4. **China mainland.** Review both the AI-Generated or Synthetic Content and Security Assessment declarations for the proposed availability. AI lyrics, music generation and distribution through the catalog change the facts underlying the build 11 answers. The account holder should establish which services are offered there and confirm applicable model or algorithm filings, provider authorization and any required security assessment evidence. Follow [Apple's China mainland guidance](https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/). Resolve any unsupported availability with the owner before changing storefronts.
+5. **Account access and paid services.** Provide reviewers with working private access to the connected features or an appropriate fully featured demo. Verify available credits, service availability, the review attachment and [review steps](review/notes-en.txt). Keep private account access, contact details, account screenshots and signed links out of the repository. Review use of a paid LocalioSound API key, generation credits, account links and Bunny registration against [Guidelines 2.1 and 3.1](https://developer.apple.com/app-store/review/guidelines/). LocalioBC is a paid app. The free companion app exception cannot be assumed.
+6. **Export compliance.** The app uses Apple system HTTPS/TLS, Keychain and CryptoKit checksums. The planned answer remains `ITSAppUsesNonExemptEncryption = NO` for the reviewed source. Confirm the final package uses only the described system facilities and answer the encryption questionnaire accordingly. See [Apple's encryption documentation table](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/).
+7. **Distribution settings.** Check the selected build, one-time EUR 4.99 base price, territories, manual release, metadata, screenshots, support URLs, agreements and review contact. The Store target uses Apple updates and excludes Sparkle. Record the observed state separately from this checklist.

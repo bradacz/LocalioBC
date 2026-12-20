@@ -3,7 +3,7 @@
   "bundle_id": "com.localiobvideo.app",
   "sku": "LOCALIOBC-MAC-001",
   "version": "1.3.0",
-  "build": "10",
+  "build": "11",
   "platform": "macOS",
   "minimum_macos": "14.0",
   "architectures": [
@@ -54,7 +54,8 @@
       }
     ],
     "privacy_policy_url": "https://localiobc.mylocalio.com/privacy/",
-    "notes": "Only explicit optional uploads of finished exports to the user's own Bunny Storage account. Local editing/export stays offline. Localio Labs receives no media or Storage Zone password; website logs/support are described separately."
+    "notes": "Only explicit optional uploads of finished exports to the user's own Bunny Storage account. Local editing/export stays offline. Localio Labs receives no media or Storage Zone password; website logs/support are described separately.",
+    "scope": "Existing App Store Connect responses for build 11"
   },
   "encryption": {
     "uses_non_exempt_encryption": false,
@@ -77,10 +78,11 @@
     "advertising": true,
     "messaging": false,
     "gambling": false,
-    "health_or_medical": false
+    "health_or_medical": false,
+    "scope": "Build 11. Reassess user-generated content before the next submission."
   },
   "owner_actions": [
-    "Await review of 1.3.0 (10) and respond to Apple feedback",
+    "Await App Review for 1.3.0 (11) and respond to any feedback",
     "Release manually after approval",
     "Add the actual public App Store link to the website after release"
   ],
@@ -94,42 +96,61 @@
   },
   "review_submission": {
     "status": "WAITING_FOR_REVIEW",
-    "submitted_on": "2026-11-15",
+    "submitted_on": "2026-12-02",
     "private_details": "Ignored SubmissionStatus.local.json",
-    "last_verified_at": "2026-11-15T05:02:00+01:00",
-    "verification_source": "App Store Connect returned 1 Item Submitted; App Review then showed macOS 1.3.0 (10), Waiting for Review, submitted at 05:02 CET",
+    "verification_source": "App Store Connect API confirmed the version and submission were waiting for review, the item was ready for review, and build 11 was selected with valid processing status.",
     "selected_version": "1.3.0",
-    "selected_build": "10",
+    "selected_build": "11",
     "upload_status": "COMPLETE",
-    "testflight_status": "READY_TO_SUBMIT",
     "publicly_released": false,
-    "submitted_at": "2026-11-15T05:02:00+01:00",
-    "uploaded_at": "2026-11-15T04:55:00+01:00",
-    "build_processing_status": "PROCESSED_AND_SELECTED",
-    "testflight_status_note": "TestFlight Builds showed build 10 Ready to Submit before selection for App Review. No separate beta test or beta review was performed.",
+    "submitted_at": "2026-12-02T06:49:29+01:00",
+    "uploaded_at": "2026-12-02T05:41:56+01:00",
+    "build_processing_status": "VALID",
     "replaces": {
       "version": "1.3.0",
-      "build": "9",
-      "submitted_at": "2026-11-15T04:34:00+01:00",
-      "withdrawn_on": "2026-11-15",
-      "status_after_withdrawal": "DEVELOPER_REJECTED",
-      "reason": "Owner-authorized final replacement; correct paid Store copy without changing the direct release."
-    }
+      "build": "10",
+      "review_result": "REJECTED",
+      "submitted_at": "2026-11-15T05:02:00+01:00"
+    },
+    "item_status": "READY_FOR_REVIEW",
+    "app_version_state": "WAITING_FOR_REVIEW",
+    "last_verified_at": "2026-12-02T06:49:44+01:00",
+    "version_state_verified_on": "2026-12-20"
   },
   "current_store_source": {
     "version": "1.3.0",
-    "build": "10",
+    "build": "11",
     "local_release_build": "PASSED",
     "store_package_exported": true,
     "uploaded": true,
     "submitted_for_review": true,
     "sparkle_included": false,
     "package": {
-      "path": "dist/app-store-1.3.0-build10/export/LocalioBC.pkg",
-      "size_bytes": 2845501,
-      "sha256": "e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970",
-      "validation": "PASSED"
-    }
+      "path": "dist/app-store-1.3.0-build11/export/LocalioBC.pkg",
+      "size_bytes": 2852927,
+      "sha256": "8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8",
+      "validation": "PASSED",
+      "apple_package_validation": "PASSED"
+    },
+    "shared_regression_tests_passed": 58,
+    "native_window_check": {
+      "build_type": "QA build from the same Store source",
+      "passed": true,
+      "configurations": [
+        "English/light",
+        "Czech/dark"
+      ],
+      "close_and_reopen_cycles_per_configuration": 2,
+      "selected_clip_retained": true,
+      "existing_window_reused": true
+    },
+    "focused_window_regression_test": {
+      "test": "testWindowMenuReopensTheLastEditorAndReusesItWhenOpen",
+      "result": "PASSED",
+      "run": "separate"
+    },
+    "combined_rerun": "XCTest infrastructure timed out before producing a complete result",
+    "scope": "Source snapshot for the active 1.3.0 review. The development tree and the next delivery have moved on to 1.4.0."
   },
   "direct_distribution": {
     "version": "1.3.0",
@@ -147,7 +168,19 @@
   },
   "account_follow_up": {
     "paid_apps_agreement": "Updated with explicit owner approval and verified ACTIVE on 2026-11-15",
-    "dac7": "ACTIVE, verified 2026-11-15 at 00:48 CET; owner confirmed no apps provide personal services and No was saved"
+    "dac7": "ACTIVE, verified 2026-11-15 at 00:48 CET; owner confirmed no apps provide personal services and No was saved",
+    "china_mainland_app_compliance": {
+      "ai_generated_or_synthetic_content": {
+        "declared": false,
+        "status": "ACTIVE"
+      },
+      "features_requiring_security_assessment": {
+        "declared": false,
+        "status": "ACTIVE"
+      },
+      "verified_on": "2026-12-02",
+      "scope": "Existing declarations confirmed for build 11. Reassess both before submitting the LocalioSound build."
+    }
   },
   "dac7": {
     "status": "ACTIVE",
@@ -192,7 +225,69 @@
       "withdrawn_on": "2026-11-15",
       "status_after_withdrawal": "DEVELOPER_REJECTED",
       "replaced_by": "1.3.0 (10)",
-      "reason": "Correct the paid Store edition's Bunny service notice; preserve the published direct build 9."
+      "reason": "Correct the paid Store edition's Bunny service notice; preserve the published direct build 9.",
+      "uploaded_at": "2026-11-15T04:24:00+01:00"
+    },
+    {
+      "version": "1.3.0",
+      "build": "10",
+      "submitted_at": "2026-11-15T05:02:00+01:00",
+      "uploaded_at": "2026-11-15T04:55:00+01:00",
+      "reviewed_on": "2026-12-01",
+      "status": "REJECTED",
+      "review_feedback": {
+        "source": "App Review email for 1.3.0 (10)",
+        "received_at": "2026-12-01T23:45:00+01:00",
+        "verified_on": "2026-12-02",
+        "guideline": "4 - Design",
+        "issue": "No menu item reopens the main window after it is closed."
+      },
+      "package": {
+        "path": "dist/app-store-1.3.0-build10/export/LocalioBC.pkg",
+        "size_bytes": 2845501,
+        "sha256": "e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970",
+        "validation": "PASSED"
+      }
     }
-  ]
+  ],
+  "next_store_delivery": {
+    "version": "1.4.0",
+    "build": "12",
+    "local_release_build": "PASSED",
+    "shared_regression_tests_passed": 81,
+    "uploaded": true,
+    "upload_status": "COMPLETE",
+    "submitted_for_review": false,
+    "publicly_released": false,
+    "build_processing_status": "VALID",
+    "sparkle_included": false,
+    "package": {
+      "path": "dist/app-store-1.4.0-build12/export/LocalioBC.pkg",
+      "size_bytes": 4314694,
+      "sha256": "9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400",
+      "apple_package_validation": "PASSED",
+      "validation": "PASSED"
+    },
+    "manifest_types": [
+      "PHOTOS_OR_VIDEOS",
+      "AUDIO_DATA",
+      "OTHER_USER_CONTENT",
+      "USER_ID",
+      "PRODUCT_INTERACTION"
+    ],
+    "prepared_locally": [
+      "English and Czech metadata",
+      "Review notes for LocalioSound and local editing",
+      "Updated privacy checklist"
+    ],
+    "review_before_submission": [
+      "App Privacy responses and rights to catalog content",
+      "Reviewer access to optional paid features",
+      "User-generated content rating and moderation",
+      "Mainland China AI and security declarations"
+    ],
+    "audience": "APP_STORE_ELIGIBLE",
+    "uploaded_at": "2026-12-20T21:14:33+01:00",
+    "verification_source": "Apple Content Delivery confirmed upload, import, processing state and build eligibility."
+  }
 }

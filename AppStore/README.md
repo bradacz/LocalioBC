@@ -1,23 +1,28 @@
 # Mac App Store submission kit
 
-The submitted Store version is **LocalioBC 1.3.0 (10)**, a one-time paid Mac App Store app at **EUR 4.99**, with Apple-generated local prices. It remains a simple, quick solution for video cropping; trimming, compression, speed control and batch export support that workflow. This version adds optional, explicitly initiated uploads of finished exports to the user's own Bunny Storage account.
+**LocalioBC 1.3.0 (11) is Waiting for Review.** Apple received the corrected build for review on 2 December 2026 at 06:49:29 CET after rejecting build 10 under Guideline 4 (Design). The new **Window > LocalioBC** command reopens the editor after the main window closes. Apple validated the signed universal package.
 
-The owner authorized both distribution channels on 15 November 2026. Transporter delivered Store build 10 at **04:55 CET**; it showed **Ready to Submit**, was selected/saved, and Apple accepted the review submission at **05:02 CET**, showing **Waiting for Review**. The Store edition is not yet approved or publicly released and remains manual after approval. The free direct **1.3.0 (9)** edition, production website and signed update feed are published and verified, including an actual 1.2.1-to-1.3.0 installed update. See [STATUS.md](STATUS.md) for the verified record; private account identifiers, contacts, review links and screenshots remain local.
+The Mac App Store edition is a one-time **EUR 4.99** purchase with manual release after approval. The new direct edition is **1.4.0 (12)**. See [the submission history and verified status](STATUS.md).
+
+## Version 1.4.0 (12)
+
+LocalioSound adds a catalog, personal API keys, generated music and optional video processing. The uploaded binary and the version selected for App Review are tracked separately in [STATUS.md](STATUS.md). The 1.4.0 listing and review instructions in this directory are drafts. Resolve [the privacy and content checklist](PRIVACY-AND-COMPLIANCE.md) and arrange private reviewer access before a new review. Preserve the current review in the meantime.
 
 ## Historical submission and release integrity
 
-Version **1.2.1 (7)** was submitted and verified **Waiting for Review** on 15 November at 01:27 CET. It was withdrawn before the authorized replacement and Apple showed **Developer Rejected**. Store **1.3.0 (9)** was subsequently submitted at 04:34 CET, then withdrawn with Developer Rejected shown before replacement. Processed Store **1.3.0 (10)** is now selected and submitted at 05:02 CET. The previous 1.2.0 (6) submission had already been withdrawn before 1.2.1; see STATUS.md for the full verified history.
+Builds 3, 6, 7 and 9 were withdrawn for replacement. Apple received build 10 on 15 November 2026 at 05:02 CET and reported the window-management issue on 1 December. Build 10 included the paid-edition wording correction for the optional Bunny service. The distribution packages and published direct assets are immutable.
 
-Historical submitted packages, including Store 1.3.0 (9), and all published direct assets are immutable. The first local 1.3.0 (8) artifacts were never published or submitted. **Use Store build 10** for the paid edition and the existing **direct build 9** for the free edition. Store 10 only corrects the Bunny service notice so the paid app is not described as free; direct wording, released bytes and the live feed are unchanged. No layout, font or editing behavior changed. Do not overwrite or relabel older artifacts.
-
-## Published/submitted artifacts
+## Distribution artifacts
 
 | Channel | Local artifact | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| Mac App Store build 10 | `dist/app-store-1.3.0-build10/export/LocalioBC.pkg` | 2,845,501 | `e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970` |
+| Mac App Store build 12 | `dist/app-store-1.4.0-build12/export/LocalioBC.pkg` | 4,314,694 | `9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400` |
+| Free direct build 12 | `dist/v1.4.0-build12/LocalioBC-1.4.0-universal.dmg` | 3,400,523 | `f45480c256fad3f56655fc889ff28e989d3caa14fbed5b4df8c64e25a645e6b0` |
+| Mac App Store build 11 | `dist/app-store-1.3.0-build11/export/LocalioBC.pkg` | 2,852,927 | `8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8` |
+| Historical Store build 10 | `dist/app-store-1.3.0-build10/export/LocalioBC.pkg` | 2,845,501 | `e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970` |
 | Free direct build 9 | `dist/v1.3.0-build9/LocalioBC-1.3.0-universal.dmg` | 2,617,903 | `f205d9f9947948f268749fd804d3f007d903568602da46a0171e915f8ebaf505` |
 
-The Store archive is `dist/app-store-1.3.0-build10/LocalioBC-1.3.0-10.xcarchive`. It contains arm64/x86_64 code and symbols. Exported app signing is Apple Distribution, with a distribution profile; the installer uses the Apple-issued Mac Developer Installer certificate. Strict signature, sandbox, file/bookmark and network grants, privacy manifest, license and Store updater isolation checks passed for the actual packaged app. The Store package contains no Sparkle framework/helpers, SU configuration or updater mach exceptions.
+The Store archive for the current review is `dist/app-store-1.3.0-build11/LocalioBC-1.3.0-11.xcarchive`. It contains arm64/x86_64 code and symbols. Exported app signing is Apple Distribution, with a distribution profile; the installer uses the Apple-issued Mac Developer Installer certificate. Strict signature, sandbox, file/bookmark and network grants, privacy manifest, license and Store updater isolation checks passed for the actual packaged app. The Store package contains no Sparkle framework/helpers, SU configuration or updater mach exceptions.
 
 The direct app and DMG are Developer ID signed, notarization Accepted and stapled; strict nested signatures and Gatekeeper assessments passed. Direct 9 and Store 10 contain the same media-upload privacy manifest. Store 10 bundles 316 source-matching English/Czech localization keys; the published direct 9 resources remain unchanged. Store customers receive updates from Apple; the direct edition uses Sparkle with Downloader XPC disabled because the host has outgoing-network access.
 
@@ -25,8 +30,9 @@ The `.pkg` is an App Store Connect/Transporter upload, not a customer installer.
 
 ## Saved listing and review material
 
-- `metadata/en-US/` and `metadata/cs/`: localized name, subtitle, description, promotional text, keywords, version notes and public URLs for 1.3.0.
-- `review/notes-en.txt`: build 10 review steps, local/offline access, optional Bunny credentials, HTTPS/Keychain handling, separate service costs and disclosed affiliate signup.
+- `metadata/en-US/` and `metadata/cs/`: localized name, subtitle, description, promotional text, keywords, version notes and public URLs for 1.4.0.
+- `review/notes-en.txt` contains the draft reviewer instructions for 1.4.0 (12), including LocalioSound access and privacy.
+- `review/notes-en-build11.txt`: build 11 window-menu verification steps, local/offline access, optional Bunny credentials, HTTPS/Keychain handling, separate service costs and disclosed affiliate signup.
 - `review/demo-clips.zip`: original demo footage; no private media or account details.
 - `PRIVACY-AND-COMPLIANCE.md`: source-specific App Privacy, manifest, age-rating, encryption and licensing preparation.
 - `assets/icon-1024.png`: source icon; the shipping macOS AppIcon is bundled by Xcode.
@@ -43,7 +49,7 @@ No app account or sign-in is needed for import, editing, previews or local expor
 | Name | LocalioBC |
 | Primary language | English (US), with Czech localization |
 | Bundle ID | com.localiobvideo.app |
-| Submitted Store version/build | 1.3.0 / 10 |
+| Submitted Store version/build | 1.3.0 / 11 |
 | Category | Photo & Video |
 | macOS requirement | 14.0 or later |
 | Architectures | Apple Silicon and Intel |
@@ -53,7 +59,7 @@ No app account or sign-in is needed for import, editing, previews or local expor
 
 Retain the existing Localio Labs team/app record. Verify active membership, Paid Apps Agreement, banking/tax, EU trader and DAC7 status in App Store Connect rather than inferring them from signing success. Germany EUR 4.99 and the Czech Republic CZK 99 equivalent were verified for this submission. The listing must not claim that the Store download is free. The free direct edition is a separate distribution channel and is not an app-feature unlock or alternate in-app payment flow.
 
-## Published privacy and encryption disclosures
+## Published privacy and encryption disclosures for 1.3.0
 
 For optional Bunny uploads, the published App Privacy label declares **Photos or Videos** and **Audio Data**, each used for **App Functionality**, **linked to the user** through their Bunny account, and **not used for tracking**. Direct 9 and Store 10 manifests contain those exact categories and purposes, no tracking domains, and the unchanged required-reason API declarations. Do not reuse the historical Data Not Collected answer or claim that video always stays on the Mac.
 
@@ -63,7 +69,7 @@ The external signup link is clearly identified as affiliate and contains the sam
 
 The app uses system HTTPS/TLS and Keychain, so it does use encryption. The prepared `ITSAppUsesNonExemptEncryption = NO` means no non-exempt encryption; it does not mean unencrypted networking. See the [compliance preparation](PRIVACY-AND-COMPLIANCE.md) and Apple's current questionnaire.
 
-## Completed delivery and deployment
+## Completed delivery and deployment for 1.3.0
 
 - Transporter delivered Store **1.3.0 (10)** at **04:55 CET** on 15 November. TestFlight Builds showed **Ready to Submit**, then build 10 was selected and saved for review.
 - The prior Store 9 submission (04:34 CET) was withdrawn and showed Developer Rejected before replacement. Apple returned **1 Item Submitted**, then **Waiting for Review**, for Store 1.3.0 (10) at **05:02 CET**. The earlier build 7 replacement remains part of the historical record.
@@ -72,7 +78,7 @@ The app uses system HTTPS/TLS and Keychain, so it does use encryption. The prepa
 - The public update feed matched the signed source and passed EdDSA verification. Its SHA-256 is `ec82ce23f972870977730c74eb6656a3426d0120f7995ae47a83b61e721fa3ca`.
 - An unchanged signed 1.2.1 (7) copy offered build 9 from the live feed, downloaded, installed and relaunched into the new Bunny launch screen. Strict signatures, stapled ticket, Gatekeeper and final payload equality checks passed after installation.
 
-The remaining Store work is to await review, respond to any feedback, and release manually after approval. Publish the Store link only after the paid edition actually becomes available. The build scripts themselves never upload or submit automatically.
+The remaining Store work is to await Apple’s review, address any feedback and release build 11 manually after approval. Publish the Store link only after the paid edition actually becomes available. The build scripts themselves never upload or submit automatically.
 
 ## Rebuild and validate
 
@@ -80,22 +86,36 @@ Xcode automatic signing uses the existing Localio Labs account and keeps certifi
 
 ```sh
 python3 Scripts/validate-app-store.py --check-live-urls
-RELEASE_VERSION=1.3.0 BUILD_NUMBER=10 bash Scripts/build-app-store.sh dist/app-store-1.3.0-build10-rebuild-01
-python3 Scripts/validate-release-app.py store dist/app-store-1.3.0-build10/LocalioBC-1.3.0-10.xcarchive/Products/Applications/LocalioBC.app --version 1.3.0 --build 10 --store-archive
+RELEASE_VERSION=1.4.0 BUILD_NUMBER=12 bash Scripts/build-app-store.sh dist/app-store-1.4.0-build12-rebuild-01
+python3 Scripts/validate-release-app.py store dist/app-store-1.4.0-build12-rebuild-01/LocalioBC-1.4.0-12.xcarchive/Products/Applications/LocalioBC.app --version 1.4.0 --build 12 --store-archive
 ```
 
-The complete shared regression suite was rerun after the Store 10 text fix: **58 tests, zero failures and zero skips**, with no compiler diagnostics, in an isolated direct-target test host. The earlier published direct 9 run also passed. The suite covers the shared video pipeline, optional uploads, transport, editor handoff and updater lifecycle. The actual isolated Store 10 preview additionally passed Czech/light and English/dark launch checks at default 1180 × 760 and minimum 1040 × 712, plus the fully scrolled Bunny Settings notices in both languages. Both notices correctly omit the free-app claim. No real Storage credentials were opened. To rerun the shared suite using fresh result paths:
+For build 11, the 58 existing regression tests passed in one run. The new editor-window regression test passed separately. An independent combined rerun timed out in XCTest. The native window tests and the build 10 validation history are recorded in [STATUS.md](STATUS.md).
+
+Run the shared suite with fresh result paths.
 
 ```sh
 xcodebuild -project LocalioBC.xcodeproj -scheme LocalioBC \
   -configuration Debug -destination 'platform=macOS' \
-  -derivedDataPath /private/tmp/localiobc-1.3.0-store10-source-verify \
-  -resultBundlePath /private/tmp/localiobc-1.3.0-store10-source-verify.xcresult \
+  -derivedDataPath /private/tmp/localiobc-1.4.0-store12-source-verify \
+  -resultBundlePath /private/tmp/localiobc-1.4.0-store12-source-verify.xcresult \
   -test-timeouts-enabled YES -default-test-execution-time-allowance 30 \
   -maximum-test-execution-time-allowance 60 test
 ```
 
 Runtime checks used Apple Silicon on the available macOS host. Both architectures are present in the signed packages, but no physical Intel or macOS 14 runtime test is claimed. Ad-hoc isolated QA apps and synthetic queue harnesses are separate from the signed distribution packages.
+
+## Upload a new build
+
+Always increment the build number before a new delivery. The rebuild example above is for local checks only. Archive in a fresh directory, validate the package, then upload it with the App Store Connect key configured on the release Mac. Keep the private key in the standard local key directory and all service IDs and logs outside Git.
+
+```sh
+pkg="dist/app-store-${RELEASE_VERSION}-build${BUILD_NUMBER}/export/LocalioBC.pkg"
+xcrun altool --validate-app "$pkg" --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"
+xcrun altool --upload-package "$pkg" --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID" --wait
+```
+
+Check the version, platform, build number and processing status in App Store Connect. An upload alone leaves an existing review in place. Record the upload and review states separately. Never replace a pending submission as a side effect of uploading a new binary.
 
 ## Reproduce screenshot artwork
 

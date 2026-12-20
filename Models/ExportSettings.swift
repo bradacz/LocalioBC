@@ -137,6 +137,7 @@ struct ExportSettings: Equatable {
               let clip = clips.first,
               !clip.isCropped,
               !clip.isSpeedAdjusted,
+              clip.music == nil,
               resolutionLimit == .original else {
             return false
         }
@@ -144,7 +145,7 @@ struct ExportSettings: Equatable {
     }
 
     func includesAudio(for clips: [VideoClip]) -> Bool {
-        !removeAudio && clips.contains(where: \.hasAudio)
+        clips.contains { $0.hasAudibleMusic || (!removeAudio && $0.originalAudioVolume > 0) }
     }
 
     /// Spočítá cílové sudé rozlišení výstupu pro zadanou sadu klipů.
@@ -189,9 +190,10 @@ struct ExportSettings: Equatable {
         outputSize: CGSize,
         fps: Float,
         totalDuration: Double,
-        hasAudio: Bool
+        hasAudio: Bool,
+        hasMusic: Bool = false
     ) -> Int {
-        let audioBps = hasAudio && !removeAudio ? resolvedAudioBitrate(totalDuration: totalDuration) : 0
+        let audioBps = hasMusic || (hasAudio && !removeAudio) ? resolvedAudioBitrate(totalDuration: totalDuration) : 0
 
         switch compressionMode {
         case .passthrough:
@@ -232,7 +234,13 @@ struct ExportSettings: Equatable {
 
         if canUsePassthrough(for: clips), let clip = clips.first {
             let ratio = clip.trimmedDuration / clip.durationSeconds
-            return max(1, Int64(Double(clip.fileSizeBytes) * ratio))
+            let trimmedBytes = Double(clip.fileSizeBytes) * ratio
+            if clip.hasAudio, !includesAudio(for: clips),
+               clip.estimatedDataRate.isFinite, clip.estimatedDataRate > 0 {
+                let videoBytes = Double(clip.estimatedDataRate) * clip.trimmedDuration / 8
+                return max(1, Int64(min(trimmedBytes, videoBytes)))
+            }
+            return max(1, Int64(trimmedBytes))
         }
 
         let outputSize = resolveOutputSize(for: clips)
@@ -242,9 +250,10 @@ struct ExportSettings: Equatable {
             outputSize: outputSize,
             fps: fps,
             totalDuration: totalDuration,
-            hasAudio: hasAudio
+            hasAudio: hasAudio,
+            hasMusic: clips.contains(where: \.hasAudibleMusic)
         )
-        let audioBps = hasAudio && !removeAudio ? resolvedAudioBitrate(totalDuration: totalDuration) : 0
+        let audioBps = hasAudio ? resolvedAudioBitrate(totalDuration: totalDuration) : 0
         let overheadFactor = compressionMode == .targetSize ? 1 / Self.targetMediaBudgetFraction : 1.03
         let totalBytes = (Double(videoBps + audioBps) / 8.0) * totalDuration * overheadFactor
         return max(1, Int64(totalBytes))

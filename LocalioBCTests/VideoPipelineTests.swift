@@ -307,6 +307,186 @@ final class VideoPipelineTests: XCTestCase {
     }
 
     @MainActor
+    func testMusicDurationMatchingAndTargetBudget() throws {
+        var clip = makeClip(duration: 600, hasAudio: true)
+        var music = ClipMusic(trackID: "test", title: "Test", fileURL: tempDir.appendingPathComponent("tone.wav"),
+                              duration: 500, startOffset: 13)
+        clip.trimStart = 20
+        clip.playbackRate = try XCTUnwrap(music.matchingPlaybackRate(for: clip))
+        XCTAssertEqual(clip.outputDuration, 487, accuracy: 0.000_001)
+        music.startOffset = 480
+        XCTAssertNil(music.matchingPlaybackRate(for: clip))
+        music.startOffset = 500
+        XCTAssertNil(music.matchingPlaybackRate(for: clip))
+        music.startOffset = 0
+        clip.playbackRate = 1
+        clip.music = music
+        var settings = ExportSettings()
+        settings.removeAudio = true
+        settings.compressionMode = .passthrough
+        XCTAssertFalse(settings.canUsePassthrough(for: [clip]))
+        XCTAssertTrue(settings.includesAudio(for: [clip]))
+        settings.compressionMode = .targetSize
+        settings.targetSizeMB = 15
+        XCTAssertThrowsError(try settings.validateTargetSize(for: [clip]))
+        clip.music?.volume = 0
+        XCTAssertFalse(settings.includesAudio(for: [clip]))
+        XCTAssertNoThrow(try settings.validateTargetSize(for: [clip]))
+    }
+
+    @MainActor
+    func testClipMuteWorksWithoutMusicAndDoesNotAffectOtherClips() async throws {
+        let url = tempDir.appendingPathComponent("audio-source.mov")
+        try await TestMediaFactory.writeFourQuadrantVideo(
+            to: url, naturalSize: CGSize(width: 320, height: 180), durationSeconds: 1.5,
+            fps: 30, preferredTransform: .identity, includeAudio: true, audioFrequency: 440
+        )
+        var source = try await VideoInspector.loadClip(from: url, thumbnailCount: 1)
+        source.trimEnd = 1
+        var muted = source
+        muted.isOriginalAudioMuted = true
+        var settings = ExportSettings()
+        XCTAssertFalse(settings.includesAudio(for: [muted]))
+        for mode in [CompressionMode.passthrough, .preset] {
+            settings.compressionMode = mode
+            let output = tempDir.appendingPathComponent("muted-\(mode.rawValue).mp4")
+            let result = try await VideoExporter.export(clips: [muted], settings: settings, to: output) { _ in }
+            XCTAssertEqual(result.usedPassthrough, mode == .passthrough)
+            let audio = try await AVURLAsset(url: output).loadTracks(withMediaType: .audio)
+            XCTAssertTrue(audio.isEmpty)
+        }
+
+        let merged = tempDir.appendingPathComponent("merged.mp4")
+        _ = try await VideoExporter.export(clips: [source, muted, source], settings: settings, to: merged) { _ in }
+        let first = try await TestMediaFactory.measureAudioRMS(of: merged, portion: 0.1...0.2)
+        let middle = try await TestMediaFactory.measureAudioRMS(of: merged, portion: 0.4...0.6)
+        let last = try await TestMediaFactory.measureAudioRMS(of: merged, portion: 0.8...0.9)
+        XCTAssertGreaterThan(first, 0.05)
+        XCTAssertLessThan(middle, 0.001)
+        XCTAssertEqual(first, last, accuracy: 0.02)
+
+        muted.music = try makeTestMusic()
+        XCTAssertTrue(settings.includesAudio(for: [muted]))
+        let replaced = tempDir.appendingPathComponent("replaced.mp4")
+        _ = try await VideoExporter.export(clips: [muted], settings: settings, to: replaced) { _ in }
+        let tone = try await TestMediaFactory.measureToneFrequency(of: replaced, portion: 0.25...0.65)
+        XCTAssertEqual(tone, 880, accuracy: 10)
+    }
+
+    @MainActor
+    func testMusicFitsSilentClipsAndKeepsIndependentLevels() async throws {
+        let url = tempDir.appendingPathComponent("silent-source.mov")
+        try await TestMediaFactory.writeFourQuadrantVideo(
+            to: url, naturalSize: CGSize(width: 320, height: 180), durationSeconds: 1.5,
+            fps: 30, preferredTransform: .identity, includeAudio: false
+        )
+        var source = try await VideoInspector.loadClip(from: url, thumbnailCount: 1)
+        source.trimStart = 0.1
+        source.trimEnd = 1.1
+        var matched = source
+        matched.music = try makeTestMusic()
+        matched.playbackRate = try XCTUnwrap(matched.music?.matchingPlaybackRate(for: matched))
+        var quiet = matched
+        quiet.music?.volume = (matched.music?.volume ?? 0) / 2
+        let output = tempDir.appendingPathComponent("silent-video-with-music.mp4")
+        _ = try await VideoExporter.export(clips: [matched, source, quiet], settings: ExportSettings(), to: output) { _ in }
+        let duration = try await AVURLAsset(url: output).load(.duration)
+        XCTAssertEqual(duration.seconds, 2.5, accuracy: 0.06)
+        let first = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.1...0.2)
+        let middle = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.4...0.6)
+        let last = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.8...0.9)
+        XCTAssertGreaterThan(first, 0.05)
+        XCTAssertLessThan(middle, 0.001)
+        XCTAssertEqual(last, first / 2, accuracy: 0.01)
+    }
+
+    @MainActor
+    func testMusicLoopsAtOriginalPitchAndFadesAfterMutingVideo() async throws {
+        let url = tempDir.appendingPathComponent("music-source.mov")
+        try await TestMediaFactory.writeFourQuadrantVideo(
+            to: url, naturalSize: CGSize(width: 320, height: 180), durationSeconds: 1.5,
+            fps: 30, preferredTransform: .identity, includeAudio: true, audioFrequency: 440
+        )
+        var clip = try await VideoInspector.loadClip(from: url, thumbnailCount: 1)
+        clip.trimStart = 0.2
+        clip.trimEnd = 1.2
+        clip.playbackRate = 0.5
+        clip.music = try makeTestMusic()
+        clip.music?.fadeIn = 0.4
+        clip.music?.fadeOut = 0.4
+        var settings = ExportSettings()
+        settings.removeAudio = true
+        let item = try await CompositionBuilder.buildPreviewPlayerItem(clips: [clip], settings: settings)
+        let tracks = try await item.asset.loadTracks(withMediaType: .audio)
+        XCTAssertEqual(tracks.count, 1)
+        XCTAssertEqual(item.audioMix?.inputParameters.count, 1)
+        let output = tempDir.appendingPathComponent("loop.mp4")
+        _ = try await VideoExporter.export(clips: [clip], settings: settings, to: output) { _ in }
+        let first = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.01...0.04)
+        let middle = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.30...0.65)
+        let last = try await TestMediaFactory.measureAudioRMS(of: output, portion: 0.96...0.99)
+        XCTAssertGreaterThan(middle, 0.05)
+        XCTAssertLessThan(first, middle * 0.4)
+        XCTAssertLessThan(last, middle * 0.4)
+        // The music file starts with silence. Each iteration must skip the chosen offset.
+        let tone = try await TestMediaFactory.measureToneFrequency(of: output, portion: 0.24...0.78)
+        XCTAssertEqual(tone, 880, accuracy: 10)
+    }
+
+    @MainActor
+    func testMixedMusicAndVariableSpeedSourceStayWithinEachClip() async throws {
+        let url = tempDir.appendingPathComponent("mix-source.mov")
+        try await TestMediaFactory.writeFourQuadrantVideo(
+            to: url, naturalSize: CGSize(width: 320, height: 180), durationSeconds: 1.5,
+            fps: 30, preferredTransform: .identity, includeAudio: true, audioFrequency: 440
+        )
+        var first = try await VideoInspector.loadClip(from: url, thumbnailCount: 1)
+        first.trimEnd = 1
+        var mixed = first
+        mixed.music = try makeTestMusic()
+        mixed.music?.loop = false
+        mixed.music?.originalVolume = 0.5
+        mixed.playbackRate = 0.5
+        let output = tempDir.appendingPathComponent("mixed.mp4")
+        _ = try await VideoExporter.export(clips: [first, mixed, first], settings: ExportSettings(), to: output) { _ in }
+        let samples = try await TestMediaFactory.decodeAudioSamples(of: output)
+        XCTAssertEqual(Double(samples.count) / 48_000, 4, accuracy: 0.08)
+        guard samples.count >= 48_000 * 4 - 4_800 else { return }
+        func amplitude(_ hz: Double, at time: Double) -> Double {
+            let start = Int(time * 48_000)
+            let window = samples[start..<(start + 9_600)]
+            var real = 0.0, imag = 0.0
+            for (index, sample) in window.enumerated() {
+                let angle = Double(index) * 2 * .pi * hz / 48_000
+                real += Double(sample) * cos(angle)
+                imag += Double(sample) * sin(angle)
+            }
+            return 2 * hypot(real, imag) / Double(window.count) / 32_768
+        }
+        let source = amplitude(440, at: 0.4)
+        XCTAssertGreaterThan(source, 0.01)
+        XCTAssertEqual(amplitude(220, at: 1.2), source * 0.5, accuracy: source * 0.12)
+        XCTAssertGreaterThan(amplitude(880, at: 1.2), 0.05)
+        XCTAssertLessThan(amplitude(880, at: 0.4), 0.01)
+        XCTAssertLessThan(amplitude(880, at: 2), 0.01)
+        XCTAssertEqual(amplitude(440, at: 3.4), source, accuracy: source * 0.1)
+    }
+
+    private func makeTestMusic() throws -> ClipMusic {
+        let url = tempDir.appendingPathComponent("music.wav")
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1))
+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 44_100))
+        buffer.frameLength = 44_100
+        let samples = try XCTUnwrap(buffer.floatChannelData?[0])
+        for index in 0..<44_100 {
+            samples[index] = index < 11_025 ? 0 : Float(0.25 * sin(2 * Double.pi * 880 * Double(index) / 44_100))
+        }
+        let file = try AVAudioFile(forWriting: url, settings: format.settings)
+        try file.write(from: buffer)
+        return ClipMusic(trackID: "test", title: "Tone", fileURL: url, duration: 1, startOffset: 0.25, fadeOut: 0)
+    }
+
+    @MainActor
     func testMixedPlaybackSpeedsKeepVideoAudioAndSilentClipsAligned() async throws {
         let audioURL = tempDir.appendingPathComponent("speed-audio.mov")
         let silentURL = tempDir.appendingPathComponent("speed-silent.mov")
@@ -903,15 +1083,17 @@ final class VideoPipelineTests: XCTestCase {
         XCTAssertEqual(AppLanguage.english.resolvedCode(preferredLanguages: ["cs-CZ"]), "en")
     }
 
-    func testPrivacyManifestIsBundledAndDeclaresOptionalBunnyUploads() throws {
+    func testPrivacyManifestDeclaresBunnyAndLocalioSoundData() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
         let manifest = try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as? [String: Any])
         XCTAssertEqual(manifest["NSPrivacyTracking"] as? Bool, false)
         XCTAssertEqual(manifest["NSPrivacyTrackingDomains"] as? [String], [])
         let collected = try XCTUnwrap(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
-        XCTAssertEqual(collected.count, 2)
+        XCTAssertEqual(collected.count, 5)
         XCTAssertEqual(Set(collected.compactMap { $0["NSPrivacyCollectedDataType"] as? String }),
-                       ["NSPrivacyCollectedDataTypePhotosorVideos", "NSPrivacyCollectedDataTypeAudioData"])
+                       ["NSPrivacyCollectedDataTypePhotosorVideos", "NSPrivacyCollectedDataTypeAudioData",
+                        "NSPrivacyCollectedDataTypeOtherUserContent", "NSPrivacyCollectedDataTypeUserID",
+                        "NSPrivacyCollectedDataTypeProductInteraction"])
         for item in collected {
             XCTAssertEqual(item["NSPrivacyCollectedDataTypeLinked"] as? Bool, true)
             XCTAssertEqual(item["NSPrivacyCollectedDataTypeTracking"] as? Bool, false)
@@ -976,7 +1158,7 @@ final class VideoPipelineTests: XCTestCase {
     }
 }
 
-private enum TestMediaFactory {
+enum TestMediaFactory {
     struct RGB {
         let r: UInt8
         let g: UInt8
@@ -1255,7 +1437,7 @@ private enum TestMediaFactory {
         return sqrt(energy / Double(end - start))
     }
 
-    private static func decodeAudioSamples(of url: URL) async throws -> [Int16] {
+    static func decodeAudioSamples(of url: URL) async throws -> [Int16] {
         let asset = AVURLAsset(url: url)
         let tracks = try await asset.loadTracks(withMediaType: .audio)
         let track = try XCTUnwrap(tracks.first)

@@ -56,7 +56,7 @@ enum VideoExporter {
         if settings.canUsePassthrough(for: clips), let clip = clips.first {
             let source = AVURLAsset(url: clip.url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
             let asset: AVAsset
-            if settings.removeAudio {
+            if settings.removeAudio || clip.isOriginalAudioMuted {
                 let composition = AVMutableComposition()
                 let sourceTracks = try await source.loadTracks(withMediaType: .video)
                 guard let sourceTrack = sourceTracks.first,
@@ -221,6 +221,8 @@ enum VideoExporter {
         tempURL: URL,
         onProgress: @escaping @Sendable (Double) -> Void
     ) async throws {
+        // AVFoundation reads file URLs lazily, even after the last use of the clip models.
+        defer { withExtendedLifetime(clips) {} }
         let built = try await CompositionBuilder.build(clips: clips, settings: settings)
         try Task.checkCancellation()
 
@@ -228,11 +230,13 @@ enum VideoExporter {
             outputSize: built.renderSize,
             fps: built.targetFPS,
             totalDuration: built.totalDuration,
-            hasAudio: built.hasAudio
+            hasAudio: built.hasAudio,
+            hasMusic: clips.contains(where: \.hasAudibleMusic)
         )
         let audioBitrate = settings.resolvedAudioBitrate(totalDuration: built.totalDuration)
+        let needsMix = clips.contains { $0.music != nil || $0.isOriginalAudioMuted }
         let renderedAudioURL: URL?
-        if built.hasAudio && clips.contains(where: \.isSpeedAdjusted) {
+        if built.originalAudioTrack != nil && clips.contains(where: \.isSpeedAdjusted) {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("LocalioBC-audio-\(UUID().uuidString).caf")
             do {
                 try await VarispeedAudioRenderer.render(clips: clips, built: built, to: url)
@@ -245,6 +249,26 @@ enum VideoExporter {
             renderedAudioURL = nil
         }
         defer { if let renderedAudioURL { try? FileManager.default.removeItem(at: renderedAudioURL) } }
+
+        // Keep the original track ID and its volume automation when replacing scaled audio.
+        // Only the source audio is rendered at varispeed. Music stays on the output clock.
+        let audioAsset: AVAsset
+        if let renderedAudioURL {
+            let rendered = AVURLAsset(url: renderedAudioURL)
+            if needsMix, let original = built.originalAudioTrack {
+                guard let track = try await rendered.loadTracks(withMediaType: .audio).first else {
+                    throw VideoExporterError.readerFailed(tr("Čtení audio stopy selhalo."))
+                }
+                let range = try await track.load(.timeRange)
+                original.removeTimeRange(CMTimeRange(start: .zero, duration: built.composition.duration))
+                try original.insertTimeRange(range, of: track, at: .zero)
+                audioAsset = built.composition
+            } else {
+                audioAsset = rendered
+            }
+        } else {
+            audioAsset = built.composition
+        }
 
         let reader: AVAssetReader
         do {
@@ -300,13 +324,15 @@ enum VideoExporter {
         }
         writer.add(videoInput)
 
-        var audioOutput: AVAssetReaderTrackOutput?
+        var audioOutput: AVAssetReaderOutput?
         var audioReader: AVAssetReader?
         var audioInput: AVAssetWriterInput?
 
-        let audioAsset: AVAsset = renderedAudioURL.map { AVURLAsset(url: $0) } ?? built.composition
         let compAudioTracks = try await audioAsset.loadTracks(withMediaType: .audio)
-        if !compAudioTracks.isEmpty {
+        if built.hasAudio {
+            guard let firstAudio = compAudioTracks.first else {
+                throw VideoExporterError.readerFailed(tr("Čtení audio stopy selhalo."))
+            }
             let pcmSettings: [String: Any] = [
                 AVFormatIDKey: kAudioFormatLinearPCM,
                 AVSampleRateKey: 48_000,
@@ -317,7 +343,14 @@ enum VideoExporter {
                 AVLinearPCMIsNonInterleaved: false
             ]
             let dedicatedAudioReader = try AVAssetReader(asset: audioAsset)
-            let aOut = AVAssetReaderTrackOutput(track: compAudioTracks[0], outputSettings: pcmSettings)
+            let aOut: AVAssetReaderOutput
+            if needsMix {
+                let mixed = AVAssetReaderAudioMixOutput(audioTracks: compAudioTracks, audioSettings: pcmSettings)
+                mixed.audioMix = built.audioMix
+                aOut = mixed
+            } else {
+                aOut = AVAssetReaderTrackOutput(track: firstAudio, outputSettings: pcmSettings)
+            }
             aOut.alwaysCopiesSampleData = false
 
             let aacSettings: [String: Any] = [
@@ -329,13 +362,14 @@ enum VideoExporter {
             let aIn = AVAssetWriterInput(mediaType: .audio, outputSettings: aacSettings)
             aIn.expectsMediaDataInRealTime = false
 
-            if dedicatedAudioReader.canAdd(aOut) && writer.canAdd(aIn) {
-                dedicatedAudioReader.add(aOut)
-                writer.add(aIn)
-                audioReader = dedicatedAudioReader
-                audioOutput = aOut
-                audioInput = aIn
+            guard dedicatedAudioReader.canAdd(aOut), writer.canAdd(aIn) else {
+                throw VideoExporterError.writerFailed(tr("Čtení audio stopy selhalo."))
             }
+            dedicatedAudioReader.add(aOut)
+            writer.add(aIn)
+            audioReader = dedicatedAudioReader
+            audioOutput = aOut
+            audioInput = aIn
         }
 
         let pump = ReaderWriterPump(
@@ -387,7 +421,7 @@ private enum VarispeedAudioRenderer {
             try writeSilence(until: clipStart, into: file, format: format)
             let asset = AVURLAsset(url: clip.url)
             let audioTracks = try await asset.loadTracks(withMediaType: .audio)
-            if let track = audioTracks.first {
+            if clip.originalAudioVolume > 0, let track = audioTracks.first {
                 let videoTracks = try await asset.loadTracks(withMediaType: .video)
                 let videoRange = try await videoTracks[0].load(.timeRange)
                 let sourceStartTime = CMTime(seconds: max(videoRange.start.seconds, clip.trimStart), preferredTimescale: 600)

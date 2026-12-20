@@ -47,9 +47,11 @@ manifest = plistlib.loads((root / 'PrivacyInfo.xcprivacy').read_bytes())
 assert manifest['NSPrivacyTracking'] is False
 assert not manifest['NSPrivacyTrackingDomains']
 collected = manifest['NSPrivacyCollectedDataTypes']
-assert len(collected) == 2
+assert len(collected) == 5
 assert {item['NSPrivacyCollectedDataType'] for item in collected} == {
-    'NSPrivacyCollectedDataTypePhotosorVideos', 'NSPrivacyCollectedDataTypeAudioData'
+    'NSPrivacyCollectedDataTypePhotosorVideos', 'NSPrivacyCollectedDataTypeAudioData',
+    'NSPrivacyCollectedDataTypeOtherUserContent', 'NSPrivacyCollectedDataTypeUserID',
+    'NSPrivacyCollectedDataTypeProductInteraction'
 }
 for item in collected:
     assert item['NSPrivacyCollectedDataTypeLinked'] is True

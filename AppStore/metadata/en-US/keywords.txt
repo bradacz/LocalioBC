@@ -1,1 +1,1 @@
-crop,trim,video,resize,compress,merge,clips,offline,mp4,mov,hevc,aspect ratio,mute
+crop,trim,video,resize,compress,merge,clips,offline,mp4,mov,hevc,mute,music,audio,fade,speed

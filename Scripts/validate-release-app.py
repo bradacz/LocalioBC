@@ -22,6 +22,12 @@ def signing_details(path):
     return output.decode()
 
 
+def verify_architectures(path):
+    output, _ = run('/usr/bin/lipo', '-archs', str(path))
+    architectures = set(output.decode().split())
+    assert {'arm64', 'x86_64'} <= architectures, f'Missing universal binary slices in {path.name}: {architectures}'
+
+
 def macho_files(app):
     magics = {b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xcf', b'\xcf\xfa\xed\xfe',
               b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}
@@ -42,24 +48,26 @@ def validate(app, channel, version=None, build=None, store_archive=False):
         assert info['CFBundleVersion'] == build, 'Unexpected build number'
     run('/usr/bin/codesign', '--verify', '--deep', '--strict', str(app))
     binary = app / 'Contents/MacOS' / info['CFBundleExecutable']
-    run('/usr/bin/lipo', str(binary), '-verify_arch', 'arm64', 'x86_64')
+    verify_architectures(binary)
     grants = entitlements(app)
     assert grants.get('com.apple.security.app-sandbox') is True, 'Sandbox is required'
     assert grants.get('com.apple.security.files.user-selected.read-write') is True
     assert grants.get('com.apple.security.files.bookmarks.app-scope') is True, 'Persistent upload file access is missing'
-    assert grants.get('com.apple.security.network.client') is True, 'Bunny Storage requires outgoing network access'
+    assert grants.get('com.apple.security.network.client') is True, 'Connected services require outgoing network access'
     assert not grants.get('com.apple.security.get-task-allow'), 'Release allows debugger attachment'
     assert (app / 'Contents/Resources/LICENSE').is_file(), 'License is missing'
     privacy = plistlib.loads((app / 'Contents/Resources/PrivacyInfo.xcprivacy').read_bytes())
     assert privacy['NSPrivacyTracking'] is False
     assert not privacy['NSPrivacyTrackingDomains']
     collected = privacy['NSPrivacyCollectedDataTypes']
-    assert len(collected) == 2, 'Declare only the optional Bunny media upload types'
+    assert len(collected) == 5, 'Check optional media, music and account data types'
     assert {item['NSPrivacyCollectedDataType'] for item in collected} == {
-        'NSPrivacyCollectedDataTypePhotosorVideos', 'NSPrivacyCollectedDataTypeAudioData'
-    }, 'Bunny video/audio upload disclosure is missing'
+        'NSPrivacyCollectedDataTypePhotosorVideos', 'NSPrivacyCollectedDataTypeAudioData',
+        'NSPrivacyCollectedDataTypeOtherUserContent', 'NSPrivacyCollectedDataTypeUserID',
+        'NSPrivacyCollectedDataTypeProductInteraction'
+    }, 'Bunny or LocalioSound data disclosure is missing'
     for item in collected:
-        assert item['NSPrivacyCollectedDataTypeLinked'] is True, 'Uploads belong to the user\'s Bunny account'
+        assert item['NSPrivacyCollectedDataTypeLinked'] is True, 'Connected services use an account'
         assert item['NSPrivacyCollectedDataTypeTracking'] is False
         assert item['NSPrivacyCollectedDataTypePurposes'] == ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
     exception = 'com.apple.security.temporary-exception.mach-lookup.global-name'
@@ -108,7 +116,7 @@ def validate(app, channel, version=None, build=None, store_archive=False):
             assert '(runtime)' in details, f'{code.name} lacks hardened runtime'
             assert not entitlements(code).get('com.apple.security.get-task-allow'), f'{code.name} allows debugging'
         for executable in macho_files(framework):
-            run('/usr/bin/lipo', str(executable), '-verify_arch', 'arm64', 'x86_64')
+            verify_architectures(executable)
     print(f'{channel.capitalize()} application: universal architecture, signature, sandbox, privacy and distribution isolation OK')
 
 

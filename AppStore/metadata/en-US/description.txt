@@ -1,28 +1,26 @@
-LocalioBC is a simple, quick way to crop video on your Mac. Open your clips, choose the frame and export. Clear controls keep everyday video edits straightforward.
+LocalioBC makes it quick and easy to crop video on your Mac. Turn a landscape recording into a vertical clip, trim a long introduction or prepare a smaller video for a website.
 
-CROP IN A FEW STEPS
-Choose a familiar aspect ratio — 16:9, 9:16, 1:1, 4:5 or 4:3 — or adjust a custom frame. Apply the crop to one clip or use the same crop across all your clips. Preview the result before exporting.
+CROP ONE CLIP OR A WHOLE SET
+Choose 16:9, 9:16, 1:1, 4:5 or 4:3, or adjust a custom frame. Apply the crop to one clip or to all your clips. Switch between Clip and Output to check the result.
 
-TRIM AND EXPORT
-Shorten the beginning or end using a thumbnail timeline. Reorder and merge clips into one video, or export each clip as a separate numbered file. Remove audio when you only need the picture.
+EDIT AT YOUR OWN PACE
+Trim the beginning or end on a thumbnail timeline. Adjust each clip from 0.25× to 4× and return to 1× with one click. The pitch of the original sound changes with the video speed. Mute a single clip or remove the original audio from the entire export.
 
-SET THE PACE
-Adjust each clip smoothly from 0.25× to 4×, check the exact speed and reset to 1× with one click. Preview and export use the same speed; audio pitch changes with speed.
+ADD MUSIC WITH LOCALIOSOUND
+Browse the public catalog and filter by genre, tempo or vocals. Connect a LocalioSound account to preview and select tracks, save favorites, get suggestions or generate a 15- or 30-second instrumental or vocal track with AI. You can also request a draft of English lyrics.
 
-CONTROL FILE SIZE
-Export MP4 or MOV with H.264 or HEVC. Choose a quality preset, set a resolution limit or enter an estimated target size. Eligible clips can use lossless export without changing the image.
+Set where the music starts, adjust the two volume levels and add fades. Trim or loop the music to fit your video, or change the speed of the video to match the remaining music. The music keeps its original tempo.
 
-OPTIONAL BUNNY STORAGE UPLOADS
-Send finished exports to your own Bunny Storage account. Review the files, sizes and destination before starting an upload. Follow progress, cancel or retry transfers, and copy or open completed CDN links. This works with merged videos and separate clip exports.
+EXPORT ON YOUR MAC
+Reorder and merge clips into one video or export each clip as a separate numbered file. Choose MP4 or MOV, H.264 or HEVC, and a quality preset, resolution limit or estimated target size. Compatible clips can use lossless export. Adding music requires re-encoding.
 
-Bunny Storage is a separate, optional paid service. Its storage and CDN charges are billed to your own Bunny.net account; LocalioBC does not add an upload fee. A clearly marked affiliate signup link is available, and signup is not required to edit or export videos.
+OPTIONAL ONLINE SERVICES
+Local editing and standard export work offline without an account. LocalioBC is a one-time purchase with no in-app purchases. The following services have separate charges.
 
-LOCAL BY DEFAULT
-Import, editing, previews and export work offline without an account. Nothing uploads automatically. Optional transfers go directly over HTTPS to your configured Bunny Storage account, without passing through Localio Labs servers. The Storage Zone password stays in macOS Keychain; connection settings and the transfer queue are stored locally. There are no analytics or watermarks.
+• LocalioSound playback, music selection, AI tools and online export require an active paid plan and an API key. Generating music can use credits. Check the usage rights for each track. Standard export keeps your video on your Mac. If you confirm an online MP4 export, LocalioSound receives the edited clip and applies its own mix. The first successful online export of a new track shares the recording in the library by default, including any sung words. The video itself stays out of the library.
 
-MADE FOR MAC
-A native interface with light, dark and system appearance. Czech is selected automatically on Czech systems; other system languages use English. You can always choose the language in Settings.
+• Bunny Storage lets you upload finished files to your own account. Review each transfer, follow progress, cancel or retry, and copy or open CDN links. Bunny.net bills storage and CDN use separately. The app identifies the optional affiliate signup link.
 
-One-time purchase. No subscription or in-app purchases. LocalioBC is open source under the MIT license.
+macOS Keychain stores your service credentials. LocalioBC supports Czech and English and follows your system appearance or your choice of light or dark mode.
 
-Requires macOS 14 or later. Supports Apple Silicon and Intel. Target sizes are estimates; lossless trimming can depend on source keyframes. HEVC availability depends on your Mac. Project save/load is not included.
+Requires macOS 14 or later on Apple Silicon or Intel. HEVC availability depends on your Mac. Lossless trims can depend on source keyframes. Edits last for the current session.

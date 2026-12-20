@@ -2,6 +2,55 @@ import AppKit
 import AVFoundation
 import Foundation
 
+/// Music is timed on the edited output and never inherits the source video's speed.
+struct ClipMusic: Equatable, Sendable {
+    let trackID: String
+    let title: String
+    let fileURL: URL
+    let duration: Double
+    var startOffset: Double = 0
+    var volume: Double = 0.7
+    var originalVolume: Double = 1
+    var loop = true
+    var fadeIn: Double = 0
+    var fadeOut: Double = 0.5
+    // Keep the downloaded file alive across asynchronous preview and export snapshots.
+    var localFile: SoundTemporaryFile? = nil
+    var projectID: String? = nil
+    var isOwn = false
+    var isShared = true
+    var duckingDB: Double = -14
+
+    var availableDuration: Double {
+        guard duration.isFinite, startOffset.isFinite else { return 0 }
+        return max(0, duration - max(0, startOffset))
+    }
+
+    func matchingPlaybackRate(for clip: VideoClip) -> Double? {
+        guard availableDuration > 0 else { return nil }
+        let rate = clip.trimmedDuration / availableDuration
+        return VideoClip.playbackRateRange.contains(rate) ? rate : nil
+    }
+
+    /// Scale both ramps proportionally when a short edit would make them overlap.
+    func fades(for audibleDuration: Double) -> (intro: Double, outro: Double) {
+        let intro = max(0, fadeIn)
+        let outro = max(0, fadeOut)
+        let scale = min(1, audibleDuration / max(0.001, intro + outro))
+        return (intro * scale, outro * scale)
+    }
+
+    func gain(at elapsed: Double, outputDuration: Double) -> Float {
+        let end = loop ? outputDuration : min(availableDuration, outputDuration)
+        guard availableDuration > 0, elapsed >= 0, elapsed < end else { return 0 }
+        let (intro, outro) = fades(for: end)
+        let level = min(1, max(0, volume))
+        if elapsed < intro { return Float(level * elapsed / intro) }
+        if end - elapsed < outro { return Float(level * (end - elapsed) / outro) }
+        return Float(level)
+    }
+}
+
 /// Reprezentuje jeden načtený videoklip včetně jeho časového a obrazového ořezu.
 struct VideoClip: Identifiable, Equatable {
     static let playbackRateRange: ClosedRange<Double> = 0.25...4
@@ -23,6 +72,8 @@ struct VideoClip: Identifiable, Equatable {
     var cropRect: CGRect
     var cropAspectRatio: AspectRatioPreset = .original
     var playbackRate: Double = 1
+    var music: ClipMusic?
+    var isOriginalAudioMuted = false
     var thumbnails: [NSImage]
 
     init(
@@ -77,6 +128,13 @@ struct VideoClip: Identifiable, Equatable {
 
     var isSpeedAdjusted: Bool {
         abs(effectivePlaybackRate - 1) > 0.000_001
+    }
+
+    var hasAudibleMusic: Bool { (music?.volume ?? 0) > 0 }
+
+    var originalAudioVolume: Float {
+        guard hasAudio, !isOriginalAudioMuted else { return 0 }
+        return Float(min(1, max(0, music?.originalVolume ?? 1)))
     }
 
     var croppedDisplaySize: CGSize {

@@ -1,7 +1,12 @@
 import SwiftUI
 
+private enum EditorWindow: String, Codable {
+    case main
+}
+
 @main
 struct LocalioBCApp: App {
+    @Environment(\.openWindow) private var openWindow
     @State private var viewModel = EditorViewModel()
     @State private var preferences = AppPreferences()
     @State private var uploads = BunnyUploadCoordinator.shared
@@ -18,7 +23,7 @@ struct LocalioBCApp: App {
 
     var body: some Scene {
         let _ = preferences.language
-        WindowGroup("LocalioBC") {
+        WindowGroup("LocalioBC", for: EditorWindow.self) { _ in
             #if APP_STORE
             EditorRootView(viewModel: viewModel, preferences: preferences)
                 .environment(uploads)
@@ -29,9 +34,14 @@ struct LocalioBCApp: App {
                 .environmentObject(updates)
                 .onAppear { updates.configure(editor: viewModel, uploads: uploads) }
             #endif
+        } defaultValue: {
+            .main
         }
         .defaultSize(width: 1180, height: 760)
         .commands {
+            CommandGroup(before: .windowList) {
+                Button("LocalioBC") { openWindow(value: EditorWindow.main) }
+            }
             CommandGroup(replacing: .newItem) {
                 Button(tr("Přidat video…")) { viewModel.openFilePicker() }
                     .keyboardShortcut("o", modifiers: .command)

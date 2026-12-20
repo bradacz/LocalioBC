@@ -103,10 +103,10 @@ struct ExportSidebarView: View {
                 get: { viewModel.settings.removeAudio },
                 set: { viewModel.setRemoveAudio($0) }
             )) {
-                Label(tr("Odebrat zvuk"), systemImage: "speaker.slash")
+                Label(tr("Odebrat původní zvuk"), systemImage: "speaker.slash")
             }
             .toggleStyle(.switch)
-            .help(tr("Odstraní zvukové stopy ze všech klipů při exportu a ztlumí náhled."))
+            .help(tr("Vypne původní zvuk všech klipů. Přidaná hudba zůstane."))
         }
         .font(.caption)
         .controlSize(.small)
@@ -294,13 +294,14 @@ struct ExportSidebarView: View {
 
     private var estimatedBitrateBps: Int {
         let res = viewModel.outputResolution
-        let fps = viewModel.clips.map(\.nominalFrameRate).max() ?? 30
+        let fps = viewModel.clips.map { $0.nominalFrameRate * Float($0.effectivePlaybackRate) }.max() ?? 30
         let hasAudio = viewModel.settings.includesAudio(for: viewModel.clips)
         return viewModel.settings.resolvedVideoBitrate(
             outputSize: res,
             fps: fps,
             totalDuration: viewModel.totalOutputDuration,
-            hasAudio: hasAudio
+            hasAudio: hasAudio,
+            hasMusic: viewModel.clips.contains(where: \.hasAudibleMusic)
         )
     }
 

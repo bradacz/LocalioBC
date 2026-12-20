@@ -8,6 +8,7 @@ struct ContentView: View {
 
     @State private var isDropTargeted = false
     @State private var draggedClipID: UUID?
+    @State private var showsMusic = false
 
     var body: some View {
         let _ = preferences.language
@@ -21,6 +22,13 @@ struct ContentView: View {
         .frame(minWidth: 1040, minHeight: 680)
         .background(AppDesign.canvas)
         .tint(AppDesign.accent)
+        .sheet(isPresented: $showsMusic) {
+            if let clip = viewModel.selectedClip {
+                ClipMusicView(clip: clip, settings: viewModel.settings) { music, match, mute in
+                    viewModel.applyMusic(music, to: clip.id, matchVideo: match, muteOriginal: mute)
+                }
+            }
+        }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
             viewModel.handleDroppedProviders(providers)
         }
@@ -244,6 +252,28 @@ struct ContentView: View {
             .disabled(viewModel.isBuildingPreview || viewModel.isEditingCrop)
             Spacer(minLength: 12)
             if viewModel.isLoadingClips { ProgressView().controlSize(.small) }
+            if let clip = viewModel.selectedClip {
+                let silent = clip.originalAudioVolume == 0 || viewModel.settings.removeAudio
+                let action = silent ? tr("Zapnout původní zvuk klipu") : tr("Ztlumit původní zvuk klipu")
+                Button { viewModel.toggleOriginalAudio() } label: {
+                    Image(systemName: silent ? "speaker.slash.fill" : "speaker.wave.2")
+                        .frame(width: 18)
+                }
+                .buttonStyle(AppButtonStyle())
+                .accessibilityLabel(action)
+                .help(!clip.hasAudio ? tr("Klip nemá zvukovou stopu.") :
+                      viewModel.settings.removeAudio ? tr("Původní zvuk je vypnutý pro všechny klipy.") : action)
+                .disabled(!clip.hasAudio || viewModel.settings.removeAudio || viewModel.isExporting || viewModel.isBuildingPreview)
+                Button {
+                    viewModel.pause()
+                    showsMusic = true
+                } label: {
+                    Label(tr("Hudba"), systemImage: clip.music == nil ? "music.note" : "music.note.list")
+                }
+                .buttonStyle(AppButtonStyle())
+                .help(clip.music?.title ?? tr("Přidat hudbu z LocalioSound"))
+                .disabled(viewModel.isExporting || viewModel.isBuildingPreview || viewModel.isEditingCrop || viewModel.isLoadingClips)
+            }
             Button { viewModel.openFilePicker() } label: {
                 Label(tr("Přidat video"), systemImage: "plus")
             }
@@ -342,9 +372,16 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
 
                     if clip.isSpeedAdjusted {
-                        Text(tr("%g×", clip.effectivePlaybackRate))
+                        Text(tr("%.2f×", clip.effectivePlaybackRate))
                             .font(.caption2.monospacedDigit().weight(.semibold))
                             .foregroundStyle(AppDesign.accent)
+                    }
+                    if let music = clip.music {
+                        Image(systemName: "music.note").font(.caption2).foregroundStyle(AppDesign.accent)
+                            .help(music.title)
+                    }
+                    if clip.isOriginalAudioMuted || clip.music?.originalVolume == 0 {
+                        Image(systemName: "speaker.slash.fill").font(.caption2).foregroundStyle(.secondary)
                     }
                     if clip.isCropped {
                         Image(systemName: "crop")

@@ -1,21 +1,30 @@
 # Mac App Store status
 
-Verified directly in App Store Connect on **15 November 2026 at 05:02 CET (Europe/Prague)**: **LocalioBC 1.3.0, build 10 is Waiting for Review**. Apple returned **1 Item Submitted**, then App Review showed version 1.3.0 (10) and the 05:02 CET submission time. The Store edition has not been approved or publicly released; release remains **manual after approval**. The free direct edition remains the immutable, published **1.3.0 (9)**.
+**LocalioBC 1.4.0 (build 12) was uploaded to App Store Connect on 20 December 2026.** The current review remains **1.3.0 (build 11)**, submitted on 2 December. The Store edition uses manual release after approval.
 
 | Distribution channel | Current verified state |
 | --- | --- |
-| Mac App Store submission | **1.3.0 (10)** — Waiting for Review, submitted 15 November at 05:02 CET |
-| App Store Connect upload | Build 10 delivered through Transporter at **04:55 CET**, processed, selected and saved for review |
-| TestFlight | Build 10 showed **Ready to Submit** before selection for App Review; no beta distribution is claimed |
-| Previous Store submission | **1.3.0 (9)** withdrawn before build 10 replacement; Apple showed **Developer Rejected** |
-| Submitted Store package | Signed universal build 10 PKG, Apple Distribution payload and distribution profile validated |
-| Free direct/GitHub edition | **1.3.0 (9)** published; anonymous download matched the final signed/notarized DMG |
-| Production website | Latest SEO deployment `8f8a5cd` succeeded through Cloudflare; four English/Czech home/hosting URLs returned HTTP 200 with current metadata and the published article was inspected |
-| Direct in-app update | An unchanged signed **1.2.1 (7)** copy offered build 9, downloaded it, installed and relaunched successfully as **1.3.0 (9)** |
+| Mac App Store review | Apple reports **Waiting for Review** for 1.3.0 (11) on 20 December. |
+| New Store binary | Apple processed 1.4.0 (12) and marked the build **Valid** and **App Store Eligible**. This build has not been submitted for review. |
+| Direct edition | 1.4.0 (12) passed notarization and Gatekeeper. The previous direct release is 1.3.0 (9). |
 
-Private account identifiers, review links, contacts and account screenshots remain local and are not included in these public records.
+Private account identifiers, review links, contacts and account screenshots remain local.
 
-## Submitted Store build 10
+## Store build 12
+
+The universal, signed package is `dist/app-store-1.4.0-build12/export/LocalioBC.pkg` (4,314,694 bytes, SHA-256 `9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400`). All 81 tests passed in one run. The exported app includes the five data types for connected services and excludes Sparkle. Catalog checks used anonymous access. Tests of paid music operations used simulated responses.
+
+The upload preserves the pending review. Before submitting 1.4.0, complete the [privacy, account access, content rights, rating and regional checklist](PRIVACY-AND-COMPLIANCE.md). The localized metadata and review notes for 1.4.0 are local drafts. The entries below describe earlier builds.
+
+## Store build 11
+
+The signed universal package is `dist/app-store-1.3.0-build11/export/LocalioBC.pkg` (2,852,927 bytes, SHA-256 `8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8`). Apple validated the package with `altool`. The 58 existing regression tests passed in one run. The new editor-window regression test passed in a separate run. An independent combined rerun timed out in XCTest before producing a complete result.
+
+A native QA build from the same Store source passed the close-and-reopen check twice in English/light and twice in Czech/dark. The selected clip kept its identifier across every cycle. When the editor was already open, choosing **Window > LocalioBC** brought the same window forward.
+
+Both China mainland declarations in App Compliance showed **Active** after the owner confirmed the **No** responses for AI-generated or Synthetic Content and features requiring a Security Assessment.
+
+## Historical Store build 10
 
 Version 1.3.0 adds optional, explicitly initiated uploads of finished exports to the user's own Bunny Storage account, Keychain credentials, a persistent transfer queue and disclosed affiliate signup links. Editing and local export still work offline without an account. Both editions have outgoing-network access and app-scoped bookmarks. The direct updater uses the host's network entitlement with Downloader XPC disabled. Sparkle, its helpers, updater keys and mach exceptions are physically excluded from the Store package; Store updates are delivered by Apple.
 
@@ -34,7 +43,7 @@ Version 1.3.0 adds optional, explicitly initiated uploads of finished exports to
 | Review access | App sign-in not required for local functionality; optional Bunny uploads require the user's own Storage Zone credentials |
 | Availability/price | Public distribution, all **175 countries/regions**; Germany **EUR 4.99**, Czech Republic **CZK 99** verified |
 | Release | Manual after Apple approval |
-| Apple result | **1 Item Submitted → Waiting for Review**, 15 November 2026 at **05:02 CET** |
+| Apple result | Guideline 4 issue reported on 1 December after the portal showed **In Review** earlier that evening. |
 
 Submitted package: `dist/app-store-1.3.0-build10/export/LocalioBC.pkg`, **2,845,501 bytes**.
 
@@ -46,7 +55,7 @@ The actual isolated Store 10 preview was inspected in Czech/light and English/da
 
 The source-matching manifest declares the two optional media types with linked=true, tracking=false and App Functionality only. Required-reason values remain CA92.1, 3B52.1 and C617.1. HTTPS/TLS comes from Apple system networking; `ITSAppUsesNonExemptEncryption = NO` does not mean unencrypted networking. See [privacy and compliance](PRIVACY-AND-COMPLIANCE.md).
 
-## Published direct edition and live update
+## Historical direct edition 1.3.0 and live update
 
 [GitHub release 1.3.0](https://github.com/bradacz/LocalioBC/releases/tag/v1.3.0) contains the signed, notarized universal DMG, **2,617,903 bytes**. Its SHA-256 is `f205d9f9947948f268749fd804d3f007d903568602da46a0171e915f8ebaf505`. An anonymous public download matched those bytes.
 
@@ -54,7 +63,7 @@ The initial 1.3.0 feature deployment (`51fb2f9`) succeeded through Cloudflare wi
 
 A pristine, unchanged signed 1.2.1 (7) copy queried the real production feed, offered 1.3.0 (9), downloaded it and completed Install and Relaunch. The relaunched app showed the new Bunny launch information. Post-update strict signatures, stapled notarization ticket and Gatekeeper checks passed; the installed payload matched the final build 9 distribution payload. This was an actual installed-update check, not just a feed parse. Version 1.2.0 was the first updater-enabled direct edition; earlier direct versions need one manual installation of the current release.
 
-## Account configuration and privacy
+## Account configuration and privacy for 1.3.0
 
 Photo & Video category, English/Czech listing, one-time price, all 175 regions, public distribution and manual release were verified for the new submission. The historical Data Not Collected answer was replaced by the published optional media-upload categories. A disclosed affiliate link is treated as advertising in the age-rating questionnaire; uploaded media is not used for advertising or tracking.
 
@@ -67,11 +76,11 @@ The Paid Apps Agreement was accepted with explicit owner approval and verified A
 - **1.2.1 (7):** delivered at 01:17 CET and submitted at 01:27 CET on 15 November. It remained Waiting for Review until withdrawn for the authorized 1.3.0 replacement, then showed Developer Rejected. Its immutable package remains at `dist/app-store-1.2.1-build7/export/LocalioBC.pkg`: 2,056,081 bytes, SHA-256 `9bba802b7a5fb2d4c3d81c65052b4edf41b019ebb45116682b2979691110eaa1`. Historical direct artifacts and the [1.2.1 validation record](../docs/releases/v1.2.1-validation.md) remain unchanged.
 - **Local 1.3.0 (8):** signed preparation artifacts retained unchanged, never published or uploaded. Build 9 corrected the manifest disclosures before distribution.
 - **Store 1.3.0 (9):** delivered at 04:24 CET, processed/selected, and submitted at 04:34 CET on 15 November. It was later withdrawn and showed Developer Rejected before replacement with build 10. Its immutable package remains at `dist/app-store-1.3.0-build9/export/LocalioBC.pkg`: 2,845,231 bytes, SHA-256 `dbf2c064467bd7b25ca881ef223e3e33859dd8b42ea5168f39a9faf7410af694`. Direct **1.3.0 (9)** remains published and unchanged; its verified live update path is unaffected.
-- **Store 1.3.0 (10):** delivered at 04:55 CET, showed Ready to Submit, was selected/saved, and was submitted at 05:02 CET on 15 November. App Review shows Waiting for Review. This replaces only the Store build; direct build 9 and its feed are unchanged.
+- **Store 1.3.0 (10):** delivered at 04:55 CET, showed Ready to Submit, was selected/saved, and was submitted at 05:02 CET on 15 November. It entered review by 1 December. Apple reported the window-menu issue at 23:45 CET that day. App Store Connect confirmed **Rejected** on 2 December.
 
 ## Remaining work and validation limits
 
-1. Await Apple's review of **1.3.0 (10)** and respond to feedback.
+1. Await Apple’s decision on **1.3.0 (11)** and respond to review feedback.
 2. Release the Store edition manually after approval, then add a verified public App Store link to the website. Until then, the paid Store edition remains coming soon; the direct edition is available free.
 
 No real-account Bunny upload was performed as a release check. Automated Bunny tests use controlled transports/responses and synthetic credentials. Native runtime checks used Apple Silicon on the available macOS host; no physical Intel or macOS 14 runtime test is claimed. Local QA apps and synthetic harnesses are distinct from the signed shipping packages. HTTP retries restart the file, and transfers require the app to remain open.

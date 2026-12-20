@@ -32,6 +32,7 @@ final class EditorViewModel {
     var isEditingCrop: Bool { cropDraft != nil }
 
     let player = AVPlayer()
+    @ObservationIgnored private let musicPlayback = ClipMusicPlayback()
     var isPlaying = false
     var currentTime: Double = 0
 
@@ -137,7 +138,7 @@ final class EditorViewModel {
 
     var isPassthroughEligible: Bool {
         !clips.isEmpty && (exportMode == .separate || clips.count == 1)
-            && clips.allSatisfy { !$0.isCropped && !$0.isSpeedAdjusted }
+            && clips.allSatisfy { !$0.isCropped && !$0.isSpeedAdjusted && $0.music == nil }
             && settings.resolutionLimit == .original
     }
 
@@ -190,7 +191,7 @@ final class EditorViewModel {
         return true
     }
 
-    private nonisolated static func loadURL(from provider: NSItemProvider) async -> URL? {
+    private static func loadURL(from provider: NSItemProvider) async -> URL? {
         await withCheckedContinuation { continuation in
             provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
                 if let data = item as? Data,
@@ -255,6 +256,8 @@ final class EditorViewModel {
     }
 
     func removeClip(_ id: UUID) {
+        guard !isExporting, let removed = clips.first(where: { $0.id == id }) else { return }
+        SoundUsageLog.shared.record(.reverted, music: removed.music, clipID: id)
         defer { clipAccess[id] = nil }
         pause()
         let wasSelected = (selectedClipID == id)
@@ -267,6 +270,7 @@ final class EditorViewModel {
             isPreviewingComposedResult = false
             activePreviewURL = nil
             player.replaceCurrentItem(with: nil)
+            try? musicPlayback.load(nil)
             currentTime = 0
             lastExportResult = nil
             return
@@ -308,6 +312,10 @@ final class EditorViewModel {
     }
 
     func clearAll() {
+        for clip in clips {
+            SoundUsageLog.shared.record(.reverted, music: clip.music, clipID: clip.id)
+        }
+        try? musicPlayback.load(nil)
         cancelCropEditing()
         invalidateComposedPreview()
         cancelExport()
@@ -411,9 +419,47 @@ final class EditorViewModel {
 
     func setRemoveAudio(_ remove: Bool) {
         settings.removeAudio = remove
-        player.isMuted = remove
+        player.isMuted = remove && (!isPreviewingComposedResult || !clips.contains(where: \.hasAudibleMusic))
         lastExportResult = nil
         if isPreviewingComposedResult { rebuildComposedPreview() }
+    }
+
+    func toggleOriginalAudio() {
+        guard !isExporting, let index = selectedClipIndex, clips[index].hasAudio else { return }
+        if clips[index].music?.originalVolume == 0 {
+            clips[index].music?.originalVolume = 1
+            clips[index].isOriginalAudioMuted = false
+        } else {
+            clips[index].isOriginalAudioMuted.toggle()
+        }
+        lastExportResult = nil
+        if isPreviewingComposedResult { rebuildComposedPreview() }
+        else { player.volume = clips[index].originalAudioVolume }
+    }
+
+    func applyMusic(_ music: ClipMusic?, to clipID: UUID, matchVideo: Bool, muteOriginal: Bool? = nil) {
+        guard !isExporting, let index = clips.firstIndex(where: { $0.id == clipID }) else { return }
+        if matchVideo {
+            guard let rate = music?.matchingPlaybackRate(for: clips[index]) else {
+                errorMessage = tr("Pro tuto délku hudby by rychlost videa musela být mimo rozsah 0,25× až 4×.")
+                return
+            }
+            clips[index].playbackRate = rate
+        }
+        let previous = clips[index].music
+        if let muteOriginal { clips[index].isOriginalAudioMuted = muteOriginal }
+        clips[index].music = music
+        if previous?.trackID != music?.trackID {
+            SoundUsageLog.shared.record(.reverted, music: previous, clipID: clipID)
+            SoundUsageLog.shared.record(.attached, music: music, clipID: clipID)
+        }
+        lastExportResult = nil
+        enforcePassthroughEligibility()
+        if isPreviewingComposedResult {
+            rebuildComposedPreview()
+        } else if selectedClip?.id == clipID {
+            loadSelectedClipIntoPlayer(forceReload: false)
+        }
     }
 
     // MARK: - Trimming & Playback
@@ -479,6 +525,7 @@ final class EditorViewModel {
     }
 
     func pause() {
+        musicPlayback.pause()
         player.pause()
         isPlaying = false
     }
@@ -494,6 +541,7 @@ final class EditorViewModel {
         }
 
         currentTime = clamped
+        musicPlayback.pause()
         let target = CMTime(seconds: clamped, preferredTimescale: 600)
         player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero)
     }
@@ -538,6 +586,9 @@ final class EditorViewModel {
                 guard !Task.isCancelled, previewGeneration == generation,
                       isPreviewingComposedResult else { return }
                 activePreviewURL = nil
+                try? musicPlayback.load(nil)
+                player.isMuted = settingsSnapshot.removeAudio && !clipsSnapshot.contains(where: \.hasAudibleMusic)
+                player.volume = 1
                 replacePlayerItem(item)
                 currentTime = 0
             } catch {
@@ -553,6 +604,13 @@ final class EditorViewModel {
     private func loadSelectedClipIntoPlayer(forceReload: Bool) {
         guard let clip = selectedClip else { return }
         pause()
+        player.isMuted = settings.removeAudio
+        player.volume = clip.originalAudioVolume
+        do {
+            try musicPlayback.load(clip.music)
+        } catch {
+            errorMessage = tr("Hudební stopu „%@“ nelze přehrát. Vyberte ji znovu.", clip.music?.title ?? "")
+        }
         if forceReload || activePreviewURL != clip.url {
             activePreviewURL = clip.url
             let item = AVPlayerItem(url: clip.url)
@@ -575,6 +633,7 @@ final class EditorViewModel {
             queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
+                self?.musicPlayback.pause()
                 self?.isPlaying = false
             }
         }
@@ -590,6 +649,7 @@ final class EditorViewModel {
                 self.currentTime = sec
 
                 if !self.isPreviewingComposedResult, let clip = self.selectedClip {
+                    self.musicPlayback.sync(clip: clip, sourceTime: sec, playing: self.player.timeControlStatus == .playing)
                     if sec >= clip.trimEnd - 0.02 {
                         self.pause()
                         self.seek(to: clip.trimEnd)
@@ -710,7 +770,7 @@ final class EditorViewModel {
         exportStatus = tr("Připravuji export…")
 
         let sourceAccess = jobs.flatMap { job in job.clips.compactMap { clipAccess[$0.id] } }
-        exportTask = Task { [destinationAccess, sourceAccess] in
+        exportTask = Task { [self, destinationAccess, sourceAccess] in
             defer { withExtendedLifetime((destinationAccess, sourceAccess)) {} }
             do {
                 for (index, job) in jobs.enumerated() {
@@ -727,6 +787,9 @@ final class EditorViewModel {
                     guard exportID == id else { return }
                     lastExportResults.append(result)
                     lastExportResult = result
+                    for clip in job.clips where clip.hasAudibleMusic {
+                        SoundUsageLog.shared.record(.exported, music: clip.music, clipID: clip.id)
+                    }
                     // Capture access while the export panel's grant is still alive. The upload
                     // coordinator later owns its own sources, independent of editor result resets.
                     do {

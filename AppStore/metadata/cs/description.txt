@@ -1,28 +1,26 @@
-LocalioBC je jednoduché a rychlé řešení pro ořez videa na Macu. Otevřete klipy, vyberte výřez a exportujte. Přehledné ovládání usnadní běžné úpravy videí.
+LocalioBC je jednoduché a rychlé řešení pro ořez videa v macOS. Z vodorovného záběru snadno připravíte klip na výšku, zkrátíte dlouhý úvod nebo zmenšíte soubor pro svůj web.
 
-OŘEZ V NĚKOLIKA KROCÍCH
-Vyberte poměr stran 16:9, 9:16, 1:1, 4:5 nebo 4:3, případně nastavte vlastní výřez. Ořez použijte na jeden klip nebo stejným způsobem upravte všechny klipy najednou. Výsledek si před exportem prohlédněte.
+OŘEZ JEDNOHO I VÍCE KLIPŮ
+Vyberte poměr stran 16:9, 9:16, 1:1, 4:5 či 4:3 nebo nastavte vlastní výřez. Ořez použijte na jeden klip nebo na všechny najednou. Přepnutím mezi náhledy Klip a Výsledek si úpravy zkontrolujete.
 
-ZKRÁCENÍ A EXPORT
-Zkraťte začátek či konec pomocí časové osy s náhledy. Změňte pořadí a spojte klipy do jednoho videa nebo každý exportujte jako samostatný očíslovaný soubor. Pokud potřebujete jen obraz, odeberte zvuk.
+STŘIH A RYCHLOST
+Na časové ose s náhledy zkraťte začátek či konec záběru. Plynule nastavte rychlost každého klipu od 0,25× do 4× a jedním kliknutím ji vraťte na 1×. S rychlostí se mění výška tónu původního zvuku. Ztlumte jednotlivý klip nebo odeberte původní zvuk z celého videa.
 
-VAŠE TEMPO
-Plynule nastavte rychlost každého klipu od 0,25× do 4×, sledujte přesnou hodnotu a jedním kliknutím ji vraťte na 1×. Náhled i export používají stejnou rychlost; tón zvuku se mění s rychlostí.
+HUDBA Z LOCALIOSOUND
+Ve veřejném katalogu vybírejte podle žánru, tempa nebo zpěvu. Po připojení účtu LocalioSound si můžete poslechnout ukázky, přidat hudbu do klipu, uložit oblíbené skladby a získat doporučení. Pomocí AI si vytvoříte skladbu o délce 15 nebo 30 sekund se zpěvem či bez něj. Můžete si také nechat navrhnout anglický text písně.
 
-KONTROLA VELIKOSTI
-Exportujte MP4 či MOV s kodekem H.264 nebo HEVC. Vyberte předvolbu kvality, omezte rozlišení nebo zadejte orientační cílovou velikost. Kompatibilní klipy lze exportovat bezeztrátově bez změny obrazu.
+Vyberte začátek skladby, upravte obě hlasitosti a nastavte plynulý náběh i doznění. Hudbu můžete zkrátit nebo opakovat podle délky videa. Případně přizpůsobte rychlost videa zbývající délce skladby. Tempo hudby zůstane stejné.
 
-VOLITELNÉ NAHRÁVÁNÍ NA BUNNY STORAGE
-Hotové exporty odešlete na vlastní účet Bunny Storage. Před spuštěním zkontrolujete soubory, velikosti a cílovou cestu. Sledujte průběh, přenos zrušte nebo zopakujte a u dokončených souborů zkopírujte či otevřete CDN odkaz. Funguje to pro spojené video i samostatné exporty klipů.
+EXPORT NA MACU
+Změňte pořadí klipů, spojte je do jednoho videa nebo každý uložte do samostatného očíslovaného souboru. Vyberte MP4 či MOV, kodek H.264 nebo HEVC, předvolbu kvality, omezení rozlišení či orientační cílovou velikost souboru. U kompatibilních klipů lze použít bezeztrátový export. Přidání hudby vyžaduje nové kódování.
 
-Bunny Storage je samostatná volitelná placená služba. Úložiště a CDN provoz hradíte ze svého účtu Bunny.net; LocalioBC nepřidává poplatek za nahrání. K dispozici je zřetelně označený affiliate odkaz pro registraci. Registrace není potřeba k úpravám ani exportu videa.
+VOLITELNÉ ONLINE SLUŽBY
+Běžné úpravy i místní export fungují bez internetu a bez účtu. LocalioBC si koupíte jednorázově a neobsahuje nákupy v aplikaci. Následující služby se platí zvlášť.
 
-STANDARDNĚ LOKÁLNĚ
-Import, úpravy, náhledy a export fungují offline a bez účtu. Nic se nenahrává automaticky. Volitelné přenosy míří přes HTTPS přímo na vaše nastavené úložiště Bunny Storage, bez serverů Localio Labs. Heslo Storage Zone zůstává v Klíčence macOS; nastavení připojení a fronta přenosů se ukládají lokálně. Aplikace nepoužívá analytiku ani vodoznaky.
+• Poslech, přidání hudby, nástroje AI a online export vyžadují API klíč účtu LocalioSound s aktivním placeným tarifem. Tvorba hudby může čerpat kredity. U každé skladby si ověřte práva k použití. Při běžném exportu video zůstává na vašem Macu. Po potvrzení online exportu MP4 odešlete upravený klip do LocalioSound, kde služba vytvoří vlastní mix. Při prvním úspěšném online exportu se nová skladba ve výchozím nastavení sdílí v knihovně včetně zpívaného textu. Samotné video se v knihovně nezveřejní.
 
-VYTVOŘENO PRO MAC
-Nativní rozhraní se světlým, tmavým a systémovým vzhledem. Český systém automaticky použije češtinu, ostatní jazyky angličtinu. Jazyk si můžete kdykoli zvolit v nastavení.
+• Hotová videa můžete nahrát na vlastní účet Bunny Storage. Před odesláním zkontrolujte soubory a cíl. Sledujte průběh, přenos zrušte nebo zopakujte a zkopírujte či otevřete CDN odkaz. Úložiště a přenos dat účtuje Bunny.net zvlášť. Odkaz na registraci je označený jako affiliate.
 
-Jednorázový nákup. Bez předplatného a nákupů v aplikaci. LocalioBC je open source pod licencí MIT.
+Přístupové údaje ke službám se ukládají do Klíčenky macOS. Aplikace podporuje češtinu a angličtinu i světlý, tmavý a systémový vzhled.
 
-Vyžaduje macOS 14 a novější. Podporuje Apple Silicon i Intel. Cílová velikost je odhad; bezeztrátový střih může záviset na klíčových snímcích. Dostupnost HEVC závisí na Macu. Ukládání a načítání projektů není součástí aplikace.
+Vyžaduje macOS 14 nebo novější na Macu s čipem Apple nebo procesorem Intel. Dostupnost HEVC závisí na Macu. Bezeztrátový střih může záviset na klíčových snímcích. Rozpracované úpravy se mezi spuštěními neukládají.

@@ -5,6 +5,7 @@ import Foundation
 enum CompositionBuilderError: LocalizedError {
     case noClips
     case missingVideoTrack(String)
+    case invalidMusic(String)
     case invalidTimeRange(String)
 
     var errorDescription: String? {
@@ -13,6 +14,8 @@ enum CompositionBuilderError: LocalizedError {
             return tr("Nejsou vybrány žádné videoklipy.")
         case .missingVideoTrack(let fileName):
             return tr("Soubor %@ neobsahuje obrazovou stopu.", fileName)
+        case .invalidMusic(let title):
+            return tr("Hudební stopu „%@“ nelze přehrát. Vyberte ji znovu.", title)
         case .invalidTimeRange(let fileName):
             return tr("Neplatný časový rozsah u klipu %@.", fileName)
         }
@@ -26,7 +29,8 @@ struct BuiltComposition: @unchecked Sendable {
     let renderSize: CGSize
     let targetFPS: Float
     let totalDuration: Double
-    let hasAudio: Bool
+    let originalAudioTrack: AVMutableCompositionTrack?
+    var hasAudio: Bool { audioMix != nil }
 }
 
 enum CompositionBuilder {
@@ -41,23 +45,24 @@ enum CompositionBuilder {
         let targetFPS = max(15.0, min(60.0, maxFPS > 0 ? maxFPS : 30.0))
 
         let composition = AVMutableComposition()
-        let anyAudio = settings.includesAudio(for: clips)
-        let compositionAudioTrack: AVMutableCompositionTrack? = anyAudio
-            ? composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)
-            : nil
+        let includeOriginal = !settings.removeAudio && clips.contains { $0.originalAudioVolume > 0 }
+        let compositionAudioTrack = try includeOriginal ? addAudioTrack(to: composition) : nil
+        let musicTrack = try clips.contains(where: \.hasAudibleMusic) ? addAudioTrack(to: composition) : nil
+        let originalLevels = compositionAudioTrack.map { AVMutableAudioMixInputParameters(track: $0) }
+        let musicLevels = musicTrack.map { AVMutableAudioMixInputParameters(track: $0) }
+        originalLevels?.audioTimePitchAlgorithm = .varispeed
 
         var instructions: [AVMutableVideoCompositionInstruction] = []
         var insertCursor = CMTime.zero
-        var actualHasAudio = false
+        var insertedOriginal = false
 
         for clip in clips {
+            try Task.checkCancellation()
             let asset = AVURLAsset(url: clip.url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
             let videoTracks = try await asset.loadTracks(withMediaType: .video)
             guard let sourceVideoTrack = videoTracks.first else {
                 throw CompositionBuilderError.missingVideoTrack(clip.fileName)
             }
-            let audioTracks = try await asset.loadTracks(withMediaType: .audio)
-
             let videoTrackRange = try await sourceVideoTrack.load(.timeRange)
             let naturalSize = try await sourceVideoTrack.load(.naturalSize)
             let preferredTransform = try await sourceVideoTrack.load(.preferredTransform)
@@ -83,13 +88,19 @@ enum CompositionBuilder {
             try compVideoTrack.insertTimeRange(trimRange, of: sourceVideoTrack, at: insertCursor)
 
             if let compAudioTrack = compositionAudioTrack {
-                if let sourceAudioTrack = audioTracks.first {
+                // Consecutive point values would interpolate the gain across whole clips.
+                originalLevels?.setVolumeRamp(
+                    fromStartVolume: clip.originalAudioVolume, toEndVolume: clip.originalAudioVolume,
+                    timeRange: CMTimeRange(start: insertCursor, duration: outputDuration)
+                )
+                if clip.originalAudioVolume > 0,
+                   let sourceAudioTrack = try await asset.loadTracks(withMediaType: .audio).first {
                     let audioTrackRange = try await sourceAudioTrack.load(.timeRange)
                     let insertedAudio = try insertAudio(
                         from: sourceAudioTrack, availableRange: audioTrackRange,
                         trimRange: trimRange, into: compAudioTrack, at: insertCursor
                     )
-                    actualHasAudio = actualHasAudio || insertedAudio
+                    insertedOriginal = insertedOriginal || insertedAudio
                 } else {
                     compAudioTrack.insertEmptyTimeRange(
                         CMTimeRange(start: insertCursor, duration: trimRange.duration)
@@ -102,6 +113,12 @@ enum CompositionBuilder {
                 compVideoTrack.scaleTimeRange(insertedRange, toDuration: outputDuration)
                 // Scale the whole interval, including silence, to keep delayed audio in sync.
                 compositionAudioTrack?.scaleTimeRange(insertedRange, toDuration: outputDuration)
+            }
+
+            // Music occupies its own output-time track, after scaling picture and source sound.
+            if let musicTrack, let musicLevels, let music = clip.music, clip.hasAudibleMusic {
+                try await insertMusic(music, into: musicTrack, levels: musicLevels,
+                                      at: insertCursor, duration: outputDuration)
             }
 
             let layerInstruction = makeLayerInstruction(
@@ -123,16 +140,14 @@ enum CompositionBuilder {
             insertCursor = CMTimeAdd(insertCursor, outputDuration)
         }
 
-        if !actualHasAudio, let compAudioTrack = compositionAudioTrack {
+        if !insertedOriginal, let compAudioTrack = compositionAudioTrack {
             composition.removeTrack(compAudioTrack)
         }
 
         let audioMix: AVMutableAudioMix?
-        if actualHasAudio, let track = compositionAudioTrack {
-            let parameters = AVMutableAudioMixInputParameters(track: track)
-            parameters.audioTimePitchAlgorithm = .varispeed
+        if insertedOriginal || musicLevels != nil {
             let mix = AVMutableAudioMix()
-            mix.inputParameters = [parameters]
+            mix.inputParameters = [insertedOriginal ? originalLevels : nil, musicLevels].compactMap { $0 }
             audioMix = mix
         } else {
             audioMix = nil
@@ -153,8 +168,60 @@ enum CompositionBuilder {
             renderSize: outputSize,
             targetFPS: targetFPS,
             totalDuration: insertCursor.seconds,
-            hasAudio: actualHasAudio
+            originalAudioTrack: insertedOriginal ? compositionAudioTrack : nil
         )
+    }
+
+    private static func addAudioTrack(to composition: AVMutableComposition) throws -> AVMutableCompositionTrack {
+        guard let track = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else {
+            throw VideoExporterError.readerFailed(tr("Čtení audio stopy selhalo."))
+        }
+        return track
+    }
+
+    private static func insertMusic(
+        _ music: ClipMusic, into destination: AVMutableCompositionTrack,
+        levels: AVMutableAudioMixInputParameters, at start: CMTime, duration: CMTime
+    ) async throws {
+        guard music.fileURL.isFileURL, music.availableDuration > 0 else {
+            throw CompositionBuilderError.invalidMusic(music.title)
+        }
+        let asset = AVURLAsset(url: music.fileURL, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
+        guard let source = try await asset.loadTracks(withMediaType: .audio).first else {
+            throw CompositionBuilderError.invalidMusic(music.title)
+        }
+        let range = try await source.load(.timeRange)
+        let offset = CMTime(seconds: max(0, music.startOffset), preferredTimescale: 48_000)
+        let sourceStart = range.start + offset
+        let available = range.end - sourceStart
+        guard available.isNumeric, available.seconds >= 0.01 else {
+            throw CompositionBuilderError.invalidMusic(music.title)
+        }
+        let end = start + (music.loop ? duration : min(duration, available))
+        var cursor = start
+        while cursor < end {
+            try Task.checkCancellation()
+            let segment = CMTimeRange(start: sourceStart, duration: min(available, end - cursor))
+            try destination.insertTimeRange(segment, of: source, at: cursor)
+            cursor = cursor + segment.duration
+        }
+
+        let (fadeIn, fadeOut) = music.fades(for: (end - start).seconds)
+        let gain = Float(min(1, max(0, music.volume)))
+        let rampIn = min(end - start, CMTime(seconds: fadeIn, preferredTimescale: 48_000))
+        let rampOut = min(end - start - rampIn, CMTime(seconds: fadeOut, preferredTimescale: 48_000))
+        if rampIn > .zero {
+            levels.setVolumeRamp(fromStartVolume: 0, toEndVolume: gain,
+                                 timeRange: CMTimeRange(start: start, duration: rampIn))
+        }
+        if start + rampIn < end - rampOut {
+            levels.setVolumeRamp(fromStartVolume: gain, toEndVolume: gain,
+                                 timeRange: CMTimeRange(start: start + rampIn, end: end - rampOut))
+        }
+        if rampOut > .zero {
+            levels.setVolumeRamp(fromStartVolume: gain, toEndVolume: 0,
+                                 timeRange: CMTimeRange(start: end - rampOut, duration: rampOut))
+        }
     }
 
     /// Zachová polohu dostupného zvuku uvnitř střihu včetně úvodního a koncového ticha.
