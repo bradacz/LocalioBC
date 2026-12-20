@@ -1,11 +1,11 @@
 # Mac App Store status
 
-**LocalioBC 1.4.0 (build 12) was uploaded to App Store Connect on 20 December 2026.** The current review remains **1.3.0 (build 11)**, submitted on 2 December. The Store edition uses manual release after approval.
+**LocalioBC 1.4.0 (build 12) is Waiting for Review.** Apple received the macOS submission on 20 December 2026 at 21:38:38 CET. The developer withdrew 1.3.0 (11) to replace it. Release remains manual after approval.
 
 | Distribution channel | Current verified state |
 | --- | --- |
-| Mac App Store review | Apple reports **Waiting for Review** for 1.3.0 (11) on 20 December. |
-| New Store binary | Apple processed 1.4.0 (12) and marked the build **Valid** and **App Store Eligible**. This build has not been submitted for review. |
+| Mac App Store review | A single **Waiting for Review** submission for 1.4.0 (12) was verified on 20 December. |
+| Store binary | Apple marked the selected build **Valid** and **App Store Eligible**. The app awaits review and manual release. |
 | Direct edition | [1.4.0 (12)](https://github.com/bradacz/LocalioBC/releases/tag/v1.4.0) is public. The anonymous download matched the notarized DMG. |
 
 Private account identifiers, review links, contacts and account screenshots remain local.
@@ -16,11 +16,13 @@ The free [universal DMG](https://github.com/bradacz/LocalioBC/releases/download/
 
 ## Store build 12
 
-The universal, signed package is `dist/app-store-1.4.0-build12/export/LocalioBC.pkg` (4,314,694 bytes, SHA-256 `9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400`). All 81 tests passed in one run. The exported app includes the five data types for connected services and excludes Sparkle. Catalog checks used anonymous access. Tests of paid music operations used simulated responses.
+The universal, signed package is `dist/app-store-1.4.0-build12/export/LocalioBC.pkg` (4,314,694 bytes, SHA-256 `9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400`). All 81 tests passed in one run. The exported app includes the five data types for connected services and excludes Sparkle. Release tests used simulated responses for paid music operations. Submission checks verified authenticated catalog access and an audio preview.
 
-The upload preserves the pending review. Before submitting 1.4.0, complete the [privacy, account access, content rights, rating and regional checklist](PRIVACY-AND-COMPLIANCE.md). The localized metadata and review notes for 1.4.0 are local drafts. The entries below describe earlier builds.
+On 20 December, App Store Connect confirmed the content rights declaration for the shared catalog, user-generated content in the age questionnaire, a 4+ rating and availability in 174 storefronts. China mainland is excluded. The German base price remains EUR 4.99. The six screenshots and review attachment are complete.
 
-## Store build 11
+Apple published the [five App Privacy data types](PRIVACY-AND-COMPLIANCE.md) for app functionality, all linked to the user with no tracking. The English and Czech listings, review instructions and selected binary were verified after submission. The entries below describe earlier builds.
+
+## Historical Store build 11
 
 The signed universal package is `dist/app-store-1.3.0-build11/export/LocalioBC.pkg` (2,852,927 bytes, SHA-256 `8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8`). Apple validated the package with `altool`. The 58 existing regression tests passed in one run. The new editor-window regression test passed in a separate run. An independent combined rerun timed out in XCTest before producing a complete result.
 

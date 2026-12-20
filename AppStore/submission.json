@@ -2,8 +2,8 @@
   "app_name": "LocalioBC",
   "bundle_id": "com.localiobvideo.app",
   "sku": "LOCALIOBC-MAC-001",
-  "version": "1.3.0",
-  "build": "11",
+  "version": "1.4.0",
+  "build": "12",
   "platform": "macOS",
   "minimum_macos": "14.0",
   "architectures": [
@@ -31,7 +31,7 @@
     "status": "Configured in App Store Connect"
   },
   "release_mode": "manual",
-  "content_rights": "Original app and original demo footage; no licensed catalogue content",
+  "content_rights": "USES_THIRD_PARTY_CONTENT. Rights to offer LocalioSound recordings and sung lyrics confirmed for the selected territories.",
   "app_privacy": {
     "data_collected": true,
     "tracking": false,
@@ -51,11 +51,35 @@
         ],
         "linked_to_user": true,
         "used_for_tracking": false
+      },
+      {
+        "type": "OTHER_USER_CONTENT",
+        "purposes": [
+          "APP_FUNCTIONALITY"
+        ],
+        "linked_to_user": true,
+        "used_for_tracking": false
+      },
+      {
+        "type": "USER_ID",
+        "purposes": [
+          "APP_FUNCTIONALITY"
+        ],
+        "linked_to_user": true,
+        "used_for_tracking": false
+      },
+      {
+        "type": "PRODUCT_INTERACTION",
+        "purposes": [
+          "APP_FUNCTIONALITY"
+        ],
+        "linked_to_user": true,
+        "used_for_tracking": false
       }
     ],
     "privacy_policy_url": "https://localiobc.mylocalio.com/privacy/",
-    "notes": "Only explicit optional uploads of finished exports to the user's own Bunny Storage account. Local editing/export stays offline. Localio Labs receives no media or Storage Zone password; website logs/support are described separately.",
-    "scope": "Existing App Store Connect responses for build 11"
+    "notes": "The five categories cover optional LocalioSound activity, online video processing and uploads to Bunny Storage. Standard local editing and export work offline.",
+    "scope": "Published App Privacy responses verified on 2026-12-20 for build 12"
   },
   "encryption": {
     "uses_non_exempt_encryption": false,
@@ -71,18 +95,18 @@
   "sign_in_required": false,
   "age_rating": {
     "expected": "4+",
-    "status": "Updated for affiliate promotion; Apple calculated 4+ on 2026-11-15",
+    "status": "Apple reports 4+ with advertising and user-generated content on 2026-12-20",
     "content_descriptors": "None for built-in content",
     "unrestricted_web_access": false,
-    "online_user_generated_content": false,
+    "online_user_generated_content": true,
     "advertising": true,
     "messaging": false,
     "gambling": false,
     "health_or_medical": false,
-    "scope": "Build 11. Reassess user-generated content before the next submission."
+    "scope": "App-level declaration updated for the LocalioSound catalog in 1.4.0."
   },
   "owner_actions": [
-    "Await App Review for 1.3.0 (11) and respond to any feedback",
+    "Await App Review for 1.4.0 (12) and respond to any feedback",
     "Release manually after approval",
     "Add the actual public App Store link to the website after release"
   ],
@@ -91,66 +115,62 @@
     "status": "Direct 1.4.0 (12) with localized LocalioSound release news and signed Sparkle feed. The separate Store edition uses manual release."
   },
   "availability": {
-    "countries_or_regions": 175,
-    "status": "Available on manual App Release"
+    "countries_or_regions": 174,
+    "status": "Manual release in 174 storefronts. China mainland excluded on 2026-12-20."
   },
   "review_submission": {
     "status": "WAITING_FOR_REVIEW",
-    "submitted_on": "2026-12-02",
+    "submitted_on": "2026-12-20",
     "private_details": "Ignored SubmissionStatus.local.json",
-    "verification_source": "App Store Connect API confirmed the version and submission were waiting for review, the item was ready for review, and build 11 was selected with valid processing status.",
-    "selected_version": "1.3.0",
-    "selected_build": "11",
+    "verification_source": "App Store Connect confirmed a single pending review, valid macOS build 12, six complete screenshots and manual release.",
+    "selected_version": "1.4.0",
+    "selected_build": "12",
     "upload_status": "COMPLETE",
     "publicly_released": false,
-    "submitted_at": "2026-12-02T06:49:29+01:00",
-    "uploaded_at": "2026-12-02T05:41:56+01:00",
+    "submitted_at": "2026-12-20T21:38:38+01:00",
+    "uploaded_at": "2026-12-20T21:14:33+01:00",
     "build_processing_status": "VALID",
     "replaces": {
       "version": "1.3.0",
-      "build": "10",
-      "review_result": "REJECTED",
-      "submitted_at": "2026-11-15T05:02:00+01:00"
+      "build": "11",
+      "review_result": "DEVELOPER_REJECTED",
+      "submitted_at": "2026-12-02T06:49:29+01:00"
     },
     "item_status": "READY_FOR_REVIEW",
     "app_version_state": "WAITING_FOR_REVIEW",
-    "last_verified_at": "2026-12-02T06:49:44+01:00",
+    "last_verified_at": "2026-12-20T21:38:58+01:00",
     "version_state_verified_on": "2026-12-20"
   },
   "current_store_source": {
-    "version": "1.3.0",
-    "build": "11",
+    "version": "1.4.0",
+    "build": "12",
     "local_release_build": "PASSED",
-    "store_package_exported": true,
+    "shared_regression_tests_passed": 81,
     "uploaded": true,
+    "upload_status": "COMPLETE",
     "submitted_for_review": true,
+    "publicly_released": false,
+    "build_processing_status": "VALID",
     "sparkle_included": false,
     "package": {
-      "path": "dist/app-store-1.3.0-build11/export/LocalioBC.pkg",
-      "size_bytes": 2852927,
-      "sha256": "8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8",
-      "validation": "PASSED",
-      "apple_package_validation": "PASSED"
+      "path": "dist/app-store-1.4.0-build12/export/LocalioBC.pkg",
+      "size_bytes": 4314694,
+      "sha256": "9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400",
+      "apple_package_validation": "PASSED",
+      "validation": "PASSED"
     },
-    "shared_regression_tests_passed": 58,
-    "native_window_check": {
-      "build_type": "QA build from the same Store source",
-      "passed": true,
-      "configurations": [
-        "English/light",
-        "Czech/dark"
-      ],
-      "close_and_reopen_cycles_per_configuration": 2,
-      "selected_clip_retained": true,
-      "existing_window_reused": true
-    },
-    "focused_window_regression_test": {
-      "test": "testWindowMenuReopensTheLastEditorAndReusesItWhenOpen",
-      "result": "PASSED",
-      "run": "separate"
-    },
-    "combined_rerun": "XCTest infrastructure timed out before producing a complete result",
-    "scope": "Source snapshot for the active 1.3.0 review. The development tree and the next delivery have moved on to 1.4.0."
+    "manifest_types": [
+      "PHOTOS_OR_VIDEOS",
+      "AUDIO_DATA",
+      "OTHER_USER_CONTENT",
+      "USER_ID",
+      "PRODUCT_INTERACTION"
+    ],
+    "audience": "APP_STORE_ELIGIBLE",
+    "uploaded_at": "2026-12-20T21:14:33+01:00",
+    "verification_source": "Apple Content Delivery and the App Store Connect API confirmed 1.4.0 (12) for macOS is VALID.",
+    "store_package_exported": true,
+    "scope": "Source snapshot for the 1.4.0 (12) submission on 20 December 2026."
   },
   "direct_distribution": {
     "version": "1.4.0",
@@ -179,7 +199,7 @@
         "status": "ACTIVE"
       },
       "verified_on": "2026-12-02",
-      "scope": "Existing declarations confirmed for build 11. Reassess both before submitting the LocalioSound build."
+      "scope": "Historical answers for build 11 only. China mainland excluded from availability for 1.4.0 on 2026-12-20."
     }
   },
   "dac7": {
@@ -248,48 +268,43 @@
         "sha256": "e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970",
         "validation": "PASSED"
       }
+    },
+    {
+      "version": "1.3.0",
+      "build": "11",
+      "submitted_at": "2026-12-02T06:49:29+01:00",
+      "uploaded_at": "2026-12-02T05:41:56+01:00",
+      "withdrawn_on": "2026-12-20",
+      "status_after_withdrawal": "DEVELOPER_REJECTED",
+      "replaced_by": "1.4.0 (12)",
+      "reason": "Withdrawn by the developer to submit the LocalioSound release.",
+      "package": {
+        "path": "dist/app-store-1.3.0-build11/export/LocalioBC.pkg",
+        "size_bytes": 2852927,
+        "sha256": "8d95f54ec26e1bada8c88872c6e833964dabc62930fb23921fdfd9dc93bd51a8",
+        "validation": "PASSED",
+        "apple_package_validation": "PASSED"
+      },
+      "native_window_check": {
+        "build_type": "QA build from the same Store source",
+        "passed": true,
+        "configurations": [
+          "English/light",
+          "Czech/dark"
+        ],
+        "close_and_reopen_cycles_per_configuration": 2,
+        "selected_clip_retained": true,
+        "existing_window_reused": true
+      },
+      "shared_regression_tests_passed": 58,
+      "focused_window_regression_test": {
+        "test": "testWindowMenuReopensTheLastEditorAndReusesItWhenOpen",
+        "result": "PASSED",
+        "run": "separate"
+      },
+      "combined_rerun": "XCTest infrastructure timed out before producing a complete result"
     }
   ],
-  "next_store_delivery": {
-    "version": "1.4.0",
-    "build": "12",
-    "local_release_build": "PASSED",
-    "shared_regression_tests_passed": 81,
-    "uploaded": true,
-    "upload_status": "COMPLETE",
-    "submitted_for_review": false,
-    "publicly_released": false,
-    "build_processing_status": "VALID",
-    "sparkle_included": false,
-    "package": {
-      "path": "dist/app-store-1.4.0-build12/export/LocalioBC.pkg",
-      "size_bytes": 4314694,
-      "sha256": "9ccd9639a276bcf60b7944ba796fe16c00b13aefb6cc8b7ea0020279121a6400",
-      "apple_package_validation": "PASSED",
-      "validation": "PASSED"
-    },
-    "manifest_types": [
-      "PHOTOS_OR_VIDEOS",
-      "AUDIO_DATA",
-      "OTHER_USER_CONTENT",
-      "USER_ID",
-      "PRODUCT_INTERACTION"
-    ],
-    "prepared_locally": [
-      "English and Czech metadata",
-      "Review notes for LocalioSound and local editing",
-      "Updated privacy checklist"
-    ],
-    "review_before_submission": [
-      "App Privacy responses and rights to catalog content",
-      "Reviewer access to optional paid features",
-      "User-generated content rating and moderation",
-      "Mainland China AI and security declarations"
-    ],
-    "audience": "APP_STORE_ELIGIBLE",
-    "uploaded_at": "2026-12-20T21:14:33+01:00",
-    "verification_source": "Apple Content Delivery and the App Store Connect API confirmed 1.4.0 (12) for macOS is VALID."
-  },
   "previous_direct_distribution": {
     "version": "1.3.0",
     "build": "9",

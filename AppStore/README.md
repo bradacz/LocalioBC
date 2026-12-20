@@ -1,12 +1,12 @@
 # Mac App Store submission kit
 
-**LocalioBC 1.3.0 (11) is Waiting for Review.** Apple received the corrected build for review on 2 December 2026 at 06:49:29 CET after rejecting build 10 under Guideline 4 (Design). The new **Window > LocalioBC** command reopens the editor after the main window closes. Apple validated the signed universal package.
+**LocalioBC 1.4.0 (12) is Waiting for Review.** Apple received the submission on 20 December 2026 at 21:38:38 CET. It replaces 1.3.0 (11), which the developer withdrew on the same day. Build 12 keeps the **Window > LocalioBC** command introduced in build 11.
 
 The Mac App Store edition is a one-time **EUR 4.99** purchase with manual release after approval. The new direct edition is **1.4.0 (12)**. See [the submission history and verified status](STATUS.md).
 
 ## Version 1.4.0 (12)
 
-LocalioSound adds a catalog, personal API keys, generated music and optional video processing. The uploaded binary and the version selected for App Review are tracked separately in [STATUS.md](STATUS.md). The 1.4.0 listing and review instructions in this directory are drafts. Resolve [the privacy and content checklist](PRIVACY-AND-COMPLIANCE.md) and arrange private reviewer access before a new review. Preserve the current review in the meantime.
+LocalioSound adds a catalog, personal API keys, generated music and optional video processing. The English and Czech listings and the build selection were verified in App Store Connect. Apple records user-generated content, a 4+ rating and the catalog rights declaration. The [five data types](PRIVACY-AND-COMPLIANCE.md) published for App Privacy match the packaged manifest. Each is linked to the user for app functionality and none is used for tracking. Keep service access details in private review notes only.
 
 ## Historical submission and release integrity
 
@@ -22,7 +22,7 @@ Builds 3, 6, 7 and 9 were withdrawn for replacement. Apple received build 10 on 
 | Historical Store build 10 | `dist/app-store-1.3.0-build10/export/LocalioBC.pkg` | 2,845,501 | `e921705073641399c16cffdd7f4faddc8294f0778dbaf847adb18e95b3471970` |
 | Free direct build 9 | `dist/v1.3.0-build9/LocalioBC-1.3.0-universal.dmg` | 2,617,903 | `f205d9f9947948f268749fd804d3f007d903568602da46a0171e915f8ebaf505` |
 
-The Store archive for the current review is `dist/app-store-1.3.0-build11/LocalioBC-1.3.0-11.xcarchive`. It contains arm64/x86_64 code and symbols. Exported app signing is Apple Distribution, with a distribution profile; the installer uses the Apple-issued Mac Developer Installer certificate. Strict signature, sandbox, file/bookmark and network grants, privacy manifest, license and Store updater isolation checks passed for the actual packaged app. The Store package contains no Sparkle framework/helpers, SU configuration or updater mach exceptions.
+The Store archive for the current review is `dist/app-store-1.4.0-build12/LocalioBC-1.4.0-12.xcarchive`. It contains arm64/x86_64 code and symbols. Exported app signing is Apple Distribution, with a distribution profile; the installer uses the Apple-issued Mac Developer Installer certificate. Strict signature, sandbox, file/bookmark and network grants, privacy manifest, license and Store updater isolation checks passed for the actual packaged app. The Store package contains no Sparkle framework/helpers, SU configuration or updater mach exceptions.
 
 The direct app and DMG are Developer ID signed, notarization Accepted and stapled; strict nested signatures and Gatekeeper assessments passed. Direct 9 and Store 10 contain the same media-upload privacy manifest. Store 10 bundles 316 source-matching English/Czech localization keys; the published direct 9 resources remain unchanged. Store customers receive updates from Apple; the direct edition uses Sparkle with Downloader XPC disabled because the host has outgoing-network access.
 
@@ -31,7 +31,7 @@ The `.pkg` is an App Store Connect/Transporter upload, not a customer installer.
 ## Saved listing and review material
 
 - `metadata/en-US/` and `metadata/cs/`: localized name, subtitle, description, promotional text, keywords, version notes and public URLs for 1.4.0.
-- `review/notes-en.txt` contains the draft reviewer instructions for 1.4.0 (12), including LocalioSound access and privacy.
+- `review/notes-en.txt` contains the public portion of the reviewer instructions for 1.4.0 (12), including LocalioSound access and privacy.
 - `review/notes-en-build11.txt`: build 11 window-menu verification steps, local/offline access, optional Bunny credentials, HTTPS/Keychain handling, separate service costs and disclosed affiliate signup.
 - `review/demo-clips.zip`: original demo footage; no private media or account details.
 - `PRIVACY-AND-COMPLIANCE.md`: source-specific App Privacy, manifest, age-rating, encryption and licensing preparation.
@@ -49,17 +49,17 @@ No app account or sign-in is needed for import, editing, previews or local expor
 | Name | LocalioBC |
 | Primary language | English (US), with Czech localization |
 | Bundle ID | com.localiobvideo.app |
-| Submitted Store version/build | 1.3.0 / 11 |
+| Submitted Store version/build | 1.4.0 / 12 |
 | Category | Photo & Video |
 | macOS requirement | 14.0 or later |
 | Architectures | Apple Silicon and Intel |
 | Monetization | One-time EUR 4.99 purchase; no app subscription or IAP |
-| Availability | Public distribution in all 175 authorized countries/regions |
+| Availability | 174 storefronts, excluding China mainland as of 20 December 2026 |
 | Release | Manual after Apple approval |
 
-Retain the existing Localio Labs team/app record. Verify active membership, Paid Apps Agreement, banking/tax, EU trader and DAC7 status in App Store Connect rather than inferring them from signing success. Germany EUR 4.99 and the Czech Republic CZK 99 equivalent were verified for this submission. The listing must not claim that the Store download is free. The free direct edition is a separate distribution channel and is not an app-feature unlock or alternate in-app payment flow.
+Retain the existing Localio Labs team and app record. Check membership, the Paid Apps Agreement, banking and tax details, EU trader status and DAC7 in App Store Connect. The verified German base price for 1.4.0 is EUR 4.99. The free direct edition uses a separate distribution channel.
 
-## Published privacy and encryption disclosures for 1.3.0
+## Historical privacy and encryption disclosures for 1.3.0
 
 For optional Bunny uploads, the published App Privacy label declares **Photos or Videos** and **Audio Data**, each used for **App Functionality**, **linked to the user** through their Bunny account, and **not used for tracking**. Direct 9 and Store 10 manifests contain those exact categories and purposes, no tracking domains, and the unchanged required-reason API declarations. Do not reuse the historical Data Not Collected answer or claim that video always stays on the Mac.
 
