@@ -88,7 +88,7 @@
   ],
   "website": {
     "url": "https://localiobc.mylocalio.com/",
-    "status": "Public free direct edition 1.3.0 (9), Czech/English release news and SEO deployed; public pages, original screenshot and signed feed verified 2026-11-15. Paid Store edition remains coming soon."
+    "status": "Direct 1.4.0 (12) with localized LocalioSound release news and signed Sparkle feed. The separate Store edition uses manual release."
   },
   "availability": {
     "countries_or_regions": 175,
@@ -153,18 +153,18 @@
     "scope": "Source snapshot for the active 1.3.0 review. The development tree and the next delivery have moved on to 1.4.0."
   },
   "direct_distribution": {
-    "version": "1.3.0",
-    "build": "9",
+    "version": "1.4.0",
+    "build": "12",
     "status": "PUBLISHED",
-    "release_url": "https://github.com/bradacz/LocalioBC/releases/tag/v1.3.0",
-    "verified_on": "2026-11-15",
-    "last_verified_at": "2026-11-15T04:34:00+01:00",
+    "release_url": "https://github.com/bradacz/LocalioBC/releases/tag/v1.4.0",
+    "verified_on": "2026-12-20",
+    "last_verified_at": "2026-12-20T21:16:49+01:00",
     "package": {
-      "filename": "LocalioBC-1.3.0-universal.dmg",
-      "size_bytes": 2617903,
-      "sha256": "f205d9f9947948f268749fd804d3f007d903568602da46a0171e915f8ebaf505"
+      "filename": "LocalioBC-1.4.0-universal.dmg",
+      "size_bytes": 3400523,
+      "sha256": "f45480c256fad3f56655fc889ff28e989d3caa14fbed5b4df8c64e25a645e6b0"
     },
-    "production_verification": "Anonymous GitHub download matches final notarized DMG; EN/CS pages, original screenshot and byte-exact signed feed passed. Genuine 1.2.1 (7) installed and relaunched as 1.3.0 (9), signatures and payload match validated."
+    "production_verification": "Anonymous GitHub download matched the notarized DMG. The previous direct edition public key verifies the 1.4.0 update signature."
   },
   "account_follow_up": {
     "paid_apps_agreement": "Updated with explicit owner approval and verified ACTIVE on 2026-11-15",
@@ -288,6 +288,20 @@
     ],
     "audience": "APP_STORE_ELIGIBLE",
     "uploaded_at": "2026-12-20T21:14:33+01:00",
-    "verification_source": "Apple Content Delivery confirmed upload, import, processing state and build eligibility."
+    "verification_source": "Apple Content Delivery and the App Store Connect API confirmed 1.4.0 (12) for macOS is VALID."
+  },
+  "previous_direct_distribution": {
+    "version": "1.3.0",
+    "build": "9",
+    "status": "PUBLISHED",
+    "release_url": "https://github.com/bradacz/LocalioBC/releases/tag/v1.3.0",
+    "verified_on": "2026-11-15",
+    "last_verified_at": "2026-11-15T04:34:00+01:00",
+    "package": {
+      "filename": "LocalioBC-1.3.0-universal.dmg",
+      "size_bytes": 2617903,
+      "sha256": "f205d9f9947948f268749fd804d3f007d903568602da46a0171e915f8ebaf505"
+    },
+    "production_verification": "Anonymous GitHub download matches final notarized DMG; EN/CS pages, original screenshot and byte-exact signed feed passed. Genuine 1.2.1 (7) installed and relaunched as 1.3.0 (9), signatures and payload match validated."
   }
 }

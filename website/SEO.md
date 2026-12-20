@@ -1,6 +1,12 @@
 # LocalioBC search preparation
 
-Prepared on 15 November 2026 for the English and Czech public website.
+Updated 20 December 2026 for the English and Czech public website.
+
+## LocalioBC 1.4.0
+
+The sitemap lists 14 pages. The new [English](public/blog/localiobc-1-4-localiosound/index.html) and [Czech](public/cs/blog/localiobc-1-4-localiosound/index.html) release articles explain adding music to video on macOS with LocalioSound. Both include the same timing example, reciprocal language links, publication dates and BlogPosting markup. Homepages and support FAQs link to the localized guide.
+
+The homepage SoftwareApplication data describes the free 1.4.0 direct edition. LocalioSound playback and creation use a separately paid account. Existing Bunny.net delivery and website header use cases remain visible. The new paths and the 1.4.0 download are included in the consent-gated analytics allowlist. Local checks cover website metadata, links and consent behavior. Search Console discovery and indexing remain separate checks after deployment.
 
 ## Search intent and visible content
 
@@ -67,7 +73,7 @@ The two homepage article teasers are presented together as image cards, using lo
 
 ## SEO and analytics corrections — 15 November 2026
 
-The current sitemap has twelve pages. Search Console accepted a fresh submission and reported Success with twelve discovered URLs. Index discovery and a successful live inspection are distinct from completed indexing or search ranking. The homepage is indexed; new article indexing remains Google's decision.
+The November 2026 sitemap had twelve pages. Search Console accepted a fresh submission and reported Success with twelve discovered URLs. Index discovery and a successful live inspection are distinct from completed indexing or search ranking. The homepage is indexed; new article indexing remains Google's decision.
 
 Static English and Czech 404 pages replace the implicit Cloudflare Pages homepage fallback for unknown URLs. They use noindex/follow, link to valid home/support pages, have no canonical or language-alternate claims about the missing address, load no analytics, and stay outside the sitemap. Correct HTTP 404 status must be verified after deployment.
 

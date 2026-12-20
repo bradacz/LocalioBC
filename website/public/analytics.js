@@ -1,10 +1,10 @@
 /* Optional public website analytics. No Google request before explicit consent. */
 (() => {
   'use strict';
-  const config = {"name": "LocalioBC", "id": "G-HFRP7KWGWE", "hosts": ["localiobc.mylocalio.com"], "key": "localiobc_analytics_consent_v1", "paths": ["/", "/cs/", "/support/", "/cs/support/", "/privacy/", "/cs/privacy/", "/blog/why-localiobc/", "/cs/blog/proc-vzniklo-localiobc/", "/blog/bunny-video-hosting/", "/cs/blog/bunny-hosting-videa/", "/blog/localiobc-1-3-bunny-storage/", "/cs/blog/localiobc-1-3-bunny-storage/"], "privacy": "/privacy/", "privacyCs": "/cs/privacy/"};
+  const config = {"name": "LocalioBC", "id": "G-HFRP7KWGWE", "hosts": ["localiobc.mylocalio.com"], "key": "localiobc_analytics_consent_v1", "paths": ["/", "/cs/", "/support/", "/cs/support/", "/privacy/", "/cs/privacy/", "/blog/why-localiobc/", "/cs/blog/proc-vzniklo-localiobc/", "/blog/bunny-video-hosting/", "/cs/blog/bunny-hosting-videa/", "/blog/localiobc-1-3-bunny-storage/", "/cs/blog/localiobc-1-3-bunny-storage/", "/blog/localiobc-1-4-localiosound/", "/cs/blog/localiobc-1-4-localiosound/"], "privacy": "/privacy/", "privacyCs": "/cs/privacy/"};
   if (!config.hosts.includes(location.hostname) || !config.paths.includes(location.pathname)) return;
   // Match public release/signup destinations, never collect arbitrary link URLs or text.
-  const downloadPath = '/bradacz/LocalioBC/releases/download/v1.3.0/LocalioBC-1.3.0-universal.dmg';
+  const downloadPath = '/bradacz/LocalioBC/releases/download/v1.4.0/LocalioBC-1.4.0-universal.dmg';
   const key = config.key;
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const read = () => {
@@ -92,7 +92,7 @@
     let details;
     if (url.origin === 'https://github.com' && url.pathname === downloadPath) {
       name = 'file_download';
-      details = {file_name: 'LocalioBC-1.3.0-universal.dmg', file_extension: 'dmg', link_domain: 'github.com'};
+      details = {file_name: 'LocalioBC-1.4.0-universal.dmg', file_extension: 'dmg', link_domain: 'github.com'};
     } else if (url.origin === 'https://bunny.net' && url.pathname === '/' && url.searchParams.get('ref') === 'gm93y8cppz') {
       name = 'bunny_signup_click';
       details = {link_domain: 'bunny.net'};

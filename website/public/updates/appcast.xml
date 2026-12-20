@@ -7,6 +7,46 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <description>Signed updates for the direct-download edition of LocalioBC.</description>
     <language>en</language>
     <item>
+      <title>LocalioBC 1.4.0</title>
+      <link>https://localiobc.mylocalio.com</link>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0.0</sparkle:minimumSystemVersion>
+      <pubDate>Sun, 20 Dec 2026 20:12:35 GMT</pubDate>
+      <description xml:lang="en" sparkle:format="markdown"># LocalioBC 1.4.0
+
+## Fit music to a clip or the clip to the music
+
+- Select a clip and open **Music** to browse LocalioSound. Search by genre, tempo or vocals, get recommendations, or generate a new instrumental or vocal track.
+- In **Mix**, choose **Fit music to video** to trim a long track or loop a short one. **Fit video to music** adjusts the speed of your trimmed clip between 0.25× and 4×. The music keeps its tempo.
+- Set the track start, fade in and out, and adjust both volume levels. The speaker button mutes one clip’s original audio. **Remove original audio** mutes all clips and keeps the music.
+- Reopen the editor with **Window → LocalioBC**.
+
+Local editing, muting and standard export remain free and work offline. Browse the catalog without signing in. To play, download or generate tracks, connect a paid LocalioSound plan with an API key in **Settings → LocalioSound**.
+
+**Export MP4 online…** sends the edited clip to LocalioSound only after confirmation. The first successful online export may share a generated track in the public library. Choose standard export to keep your video on your Mac.
+
+Requires macOS 14 or later on Apple Silicon or Intel.
+</description>
+      <description xml:lang="cs" sparkle:format="markdown"># LocalioBC 1.4.0
+
+## Přizpůsobte hudbu klipu nebo klip hudbě
+
+- Vyberte klip a otevřete panel **Hudba**. V knihovně LocalioSound můžete hledat podle žánru, tempa nebo zpěvu, nechat si skladbu doporučit nebo vytvořit novou se zpěvem či bez něj.
+- V části **Mix** volba **Hudba podle videa** zkrátí delší skladbu nebo umožní opakovat kratší. Volba **Video podle hudby** upraví rychlost vybrané části klipu v rozsahu 0,25× až 4×. Tempo hudby zůstane stejné.
+- Nastavte začátek hudby, náběh, doznění a hlasitost obou stop. Reproduktorem ztlumíte původní zvuk jednoho klipu. Volba **Odebrat původní zvuk** ho vypne u všech klipů a hudbu ponechá.
+- Zavřený editor znovu otevřete přes **Okno → LocalioBC**.
+
+Úpravy, ztlumení zvuku a běžný export v macOS fungují zdarma i bez internetu. Katalog můžete procházet bez přihlášení. Pro poslech, stažení a tvorbu hudby potřebujete placený tarif LocalioSound. API klíč vložte v **Nastavení → LocalioSound**.
+
+Volba **Online export MP4…** odešle upravený klip do LocalioSound až po potvrzení. První úspěšný online export může vytvořenou skladbu zpřístupnit ve veřejné knihovně. Při běžném exportu zůstává video na Macu.
+
+Vyžaduje macOS 14 nebo novější na Macu s čipem Apple nebo procesorem Intel.
+</description>
+      <sparkle:fullReleaseNotesLink>https://localiobc.mylocalio.com/#news-title</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/bradacz/LocalioBC/releases/download/v1.4.0/LocalioBC-1.4.0-universal.dmg" sparkle:edSignature="TmITblmLRruGjQqCRKC7c4UM/xfl90jWRMgijKJEnO0DLadQ2u36+griQ/vdgHprYEOu6XqMrnEmU5C67VLqBg==" length="3400523" type="application/octet-stream"></enclosure>
+    </item>
+    <item>
       <title>LocalioBC 1.3.0</title>
       <link>https://localiobc.mylocalio.com</link>
       <sparkle:version>9</sparkle:version>
@@ -106,6 +146,6 @@ Video editing and export still work offline. No videos or editing data are uploa
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: pUC3Lako1mX9oTgCOGKcixU8ZivvyGEG+qf/UXeKZ+4JDNeOu5YjfLFDLeFQqTmAE1+EujUfXvR6WViBob+EBw==
-length: 8829
+edSignature: fqYPx5y68BxhdXKZ83j87D40vJbCcDPis2DRRPfLyy0XzAJtSSSAYxUzh5YUT9xTOcVBG44ZEsvuqOD2ZM8RAA==
+length: 12255
 -->

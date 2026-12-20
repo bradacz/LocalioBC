@@ -2,7 +2,24 @@
 
 Public product, support and privacy pages, in English and Czech, for https://localiobc.mylocalio.com/.
 
-The static source is in `public/`; `python3 build.py` copies it to `dist/`. There are no application dependencies, forms, third-party player embeds or advertising cookies. Optional Google Analytics loads only after explicit website consent; the macOS app has no analytics SDK. Language navigation and FAQ disclosure controls work without JavaScript. The website uses a clean light palette matching the app: white and light-grey surfaces with LocalioBC blue. A supplied native screenshot is shown without distortion, at its original aspect ratio. Both flag controls remain available and preserve the current page when switching language.
+Run `python3 build.py` to copy the approved static assets, sitemap routes, error pages and thank-you pages from `public/` to `dist/`. New public pages belong in the sitemap, with reciprocal language links and consent-gated paths in `analytics.js`. Add new assets to the explicit file list in `build.py`. There are no application dependencies, forms, third-party player embeds or advertising cookies. Optional Google Analytics loads only after explicit website consent; the macOS app has no analytics SDK. Language navigation and FAQ disclosure controls work without JavaScript. The website uses a clean light palette matching the app: white and light-grey surfaces with LocalioBC blue. A supplied native screenshot is shown without distortion, at its original aspect ratio. Both flag controls remain available and preserve the current page when switching language.
+
+## LocalioBC 1.4.0 (build 12) · 20 December 2026
+
+The homepages lead with the LocalioSound release in What’s new. Both articles explain clip-level mute, fitting music or video to length, account requirements, offline editing and the optional online render. The support and privacy pages cover API keys, usage logging and what the first online export shares.
+
+The current direct download is `LocalioBC-1.4.0-universal.dmg`. Previous news stays available without old DMG links. Publish the immutable GitHub asset first, verify the download, then publish the website and matching signed feed together. See [the release workflow](../README.md) and [Store status](../AppStore/STATUS.md) for channel-specific instructions.
+
+Run offline checks before publishing.
+
+```sh
+python3 tests/test_release.py
+node --test tests/analytics.test.mjs
+python3 build.py
+cmp public/updates/appcast.xml dist/updates/appcast.xml
+```
+
+The Python checks stage a separate build, check bilingual metadata, internal links, download URLs and unchanged screenshot and feed bytes, and reject accidental publication of editor files or account data. Check the version and signature of the feed separately during release signing.
 
 ## GitHub → Cloudflare Pages
 
@@ -23,6 +40,7 @@ See [Google measurement and verification](GOOGLE.md) for IDs, consent behavior a
 | `/blog/why-localiobc/` | `/cs/blog/proc-vzniklo-localiobc/` |
 | `/blog/bunny-video-hosting/` | `/cs/blog/bunny-hosting-videa/` |
 | `/blog/localiobc-1-3-bunny-storage/` | `/cs/blog/localiobc-1-3-bunny-storage/` |
+| `/blog/localiobc-1-4-localiosound/` | `/cs/blog/localiobc-1-4-localiosound/` |
 
 ## DNS
 

@@ -6,9 +6,13 @@
 | --- | --- |
 | Mac App Store review | Apple reports **Waiting for Review** for 1.3.0 (11) on 20 December. |
 | New Store binary | Apple processed 1.4.0 (12) and marked the build **Valid** and **App Store Eligible**. This build has not been submitted for review. |
-| Direct edition | 1.4.0 (12) passed notarization and Gatekeeper. The previous direct release is 1.3.0 (9). |
+| Direct edition | [1.4.0 (12)](https://github.com/bradacz/LocalioBC/releases/tag/v1.4.0) is public. The anonymous download matched the notarized DMG. |
 
 Private account identifiers, review links, contacts and account screenshots remain local.
+
+## Direct build 12
+
+The free [universal DMG](https://github.com/bradacz/LocalioBC/releases/download/v1.4.0/LocalioBC-1.4.0-universal.dmg) is 3,400,523 bytes. SHA-256 is `f45480c256fad3f56655fc889ff28e989d3caa14fbed5b4df8c64e25a645e6b0`. The app and disk image passed notarization, stapling and Gatekeeper. The Sparkle public key from the signed direct build 9 verifies the payload. See the [English release article](https://localiobc.mylocalio.com/blog/localiobc-1-4-localiosound/) or [Czech release article](https://localiobc.mylocalio.com/cs/blog/localiobc-1-4-localiosound/).
 
 ## Store build 12
 

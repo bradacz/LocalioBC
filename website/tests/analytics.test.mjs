@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const source = readFileSync(new URL('../public/analytics.js', import.meta.url), 'utf8');
 const key = 'localiobc_analytics_consent_v1';
 const measurementId = 'G-HFRP7KWGWE';
-const download = 'https://github.com/bradacz/LocalioBC/releases/download/v1.3.0/LocalioBC-1.3.0-universal.dmg';
+const download = 'https://github.com/bradacz/LocalioBC/releases/download/v1.4.0/LocalioBC-1.4.0-universal.dmg';
 const signup = 'https://bunny.net?ref=gm93y8cppz';
 const now = 1_795_000_000_000;
 const savedChoice = (choice, at = now) => JSON.stringify({choice, at});
@@ -190,7 +190,7 @@ test('only vetted HTTPS release and affiliate destinations are classified', () =
   const h = harness({saved: savedChoice('granted')});
   for (const href of [
     'javascript:alert(1)', 'not a URL', download.replace('https:', 'http:'),
-    download.replace('github.com', 'github.com.evil.test'), download.replace('v1.3.0/', 'v1.2.0/'),
+    download.replace('github.com', 'github.com.evil.test'), download.replaceAll('1.4.0', '1.3.0'),
     download.replace('github.com', 'user:password@github.com'),
     'https://bunny.net/', 'https://bunny.net/docs/?ref=gm93y8cppz',
     'https://bunny.net.evil.test/?ref=gm93y8cppz', 'https://bunny.net/?ref=other',
@@ -206,7 +206,7 @@ test('click payloads never contain link text, referral codes, arbitrary URLs, qu
   const serialized = JSON.stringify(h.events());
   for (const secret of ['private', '?', '#', 'gm93y8cppz', 'utm_source', 'link_text', 'link_url']) assert.ok(!serialized.includes(secret), secret);
   const downloadPayload = h.events('file_download')[0][2];
-  assert.equal(downloadPayload.file_name, 'LocalioBC-1.3.0-universal.dmg');
+  assert.equal(downloadPayload.file_name, 'LocalioBC-1.4.0-universal.dmg');
   assert.equal(downloadPayload.file_extension, 'dmg');
   assert.equal(downloadPayload.link_domain, 'github.com');
   assert.equal(downloadPayload.page_location, 'https://localiobc.mylocalio.com/cs/blog/bunny-hosting-videa/');
@@ -361,10 +361,23 @@ test('localized consent explains page views, downloads and Bunny clicks, and lan
 });
 
 test('every current website DMG CTA matches the vetted analytics destination', () => {
-  for (const page of ['index.html', 'cs/index.html', 'blog/localiobc-1-3-bunny-storage/index.html', 'cs/blog/localiobc-1-3-bunny-storage/index.html']) {
+  for (const page of ['index.html', 'cs/index.html', 'blog/why-localiobc/index.html', 'cs/blog/proc-vzniklo-localiobc/index.html', 'blog/localiobc-1-4-localiosound/index.html', 'cs/blog/localiobc-1-4-localiosound/index.html']) {
     const html = readFileSync(new URL('../public/' + page, import.meta.url), 'utf8');
     const links = [...html.matchAll(/href="(https:\/\/github\.com\/bradacz\/LocalioBC\/releases\/download\/[^\"]+)"/g)].map(match => match[1]);
     assert.ok(links.length > 0, page);
     assert.ok(links.every(link => link === download), 'Update analytics release destination with the download CTA: ' + page);
+  }
+});
+
+test('the LocalioSound news pages only send consented visits and vetted downloads', () => {
+  for (const path of ['/blog/localiobc-1-4-localiosound/', '/cs/blog/localiobc-1-4-localiosound/']) {
+    const h = harness({path});
+    h.click(download);
+    assert.equal(h.scripts().length, 0);
+    h.choose('granted');
+    h.click('https://localiosound.com/account/');
+    h.click(download, {placement: 'article'});
+    assert.deepEqual(h.events().map(event => event[1]), ['page_view', 'file_download']);
+    assert.equal(h.events('page_view')[0][2].page_location, 'https://localiobc.mylocalio.com' + path);
   }
 });
